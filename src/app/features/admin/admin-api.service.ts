@@ -281,9 +281,10 @@ export class AdminApiService {
   }
 
   /** The appointments of a period as an Excel file (.xlsx), to open in Google Sheets. */
-  exportAppointments(startDate: string, endDate: string, language: 'pt' | 'en'): Observable<Blob> {
+  /** byMonth: each month of the period in its own sheet. */
+  exportAppointments(startDate: string, endDate: string, language: 'pt' | 'en', byMonth = false): Observable<Blob> {
     return this.http.get(`${this.url}/export`, {
-      params: { start_date: startDate, end_date: endDate, language },
+      params: { start_date: startDate, end_date: endDate, language, by_month: byMonth },
       responseType: 'blob',
     });
   }

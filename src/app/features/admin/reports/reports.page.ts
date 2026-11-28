@@ -38,6 +38,8 @@ export class ReportsPage {
   readonly exportOpen = signal(false);
   readonly exportStart = signal('');
   readonly exportEnd = signal('');
+  /** Each month of the period in its own sheet of the file. */
+  readonly exportByMonth = signal(false);
   readonly exporting = signal(false);
   readonly exportError = signal<string | null>(null);
 
@@ -91,7 +93,7 @@ export class ReportsPage {
     const language = this.locale.startsWith('pt') ? 'pt' : 'en';
     this.exporting.set(true);
     this.exportError.set(null);
-    this.api.exportAppointments(start, end, language).subscribe({
+    this.api.exportAppointments(start, end, language, this.exportByMonth()).subscribe({
       next: (file) => {
         this.exporting.set(false);
         // The file arrives through HttpClient (with the login token), so the browser
@@ -111,10 +113,10 @@ export class ReportsPage {
     });
   }
 
-  /** A month tapped in a chart or in the table: its card (at the bottom of the page) comes into view. */
+  /** A month tapped in a chart or in the table: its card comes into view (only scrolls if it is out of sight). */
   showMonth(month: number): void {
     this.month.set(month);
-    setTimeout(() => document.getElementById('month-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    setTimeout(() => document.getElementById('month-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
   }
 
   moveYear(direction: -1 | 1): void {

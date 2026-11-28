@@ -24,17 +24,6 @@
       {{ selectedDay() | studioDate: 'dayLong' }}
     }
   </h2>
-  <!-- Clients booked in the month of the selected day, done or not, future included -->
-  @if (monthBookings(); as month) {
-    <span class="rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-800 md:text-sm"
-      [title]="month.label">
-      <span class="capitalize">{{ selectedDay().slice(0, 8) + '01' | studioDate: 'month' }}</span>:
-      <ng-container i18n="@@month.bookedClients">{month.clients, plural, =0 {no clients booked} =1 {1 client booked} other {{{ month.clients }} clients booked}}</ng-container>
-      @if (month.appointments !== month.clients) {
-        · <ng-container i18n="@@month.bookedAppointments">{month.appointments, plural, =1 {1 appointment} other {{{ month.appointments }} appointments}}</ng-container>
-      }
-    </span>
-  }
 
   <div class="flex w-full flex-wrap items-center gap-x-2 gap-y-3 text-sm md:ml-auto md:w-auto md:gap-y-2">
     <!-- Computer: the overdue/refund tags here, as always (on a phone they go below the filters) -->

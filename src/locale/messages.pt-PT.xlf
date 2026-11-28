@@ -506,14 +506,6 @@
         <source> + New appointment </source>
         <target> + Nova marcação </target>
       </trans-unit>
-      <trans-unit id="month.bookedClients" datatype="html">
-        <source>{VAR_PLURAL, plural, =0 {no clients booked} =1 {1 client booked} other {<x id="INTERPOLATION"/> clients booked}}</source>
-        <target>{VAR_PLURAL, plural, =0 {nenhuma cliente marcada} =1 {1 cliente marcada} other {<x id="INTERPOLATION"/> clientes marcadas}}</target>
-      </trans-unit>
-      <trans-unit id="month.bookedAppointments" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {1 appointment} other {<x id="INTERPOLATION"/> appointments}}</source>
-        <target>{VAR_PLURAL, plural, =1 {1 marcação} other {<x id="INTERPOLATION"/> marcações}}</target>
-      </trans-unit>
       <trans-unit id="dashboard.overdueCount" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 deposit overdue} other {<x id="INTERPOLATION"/> deposits overdue}}</source>
         <target>{VAR_PLURAL, plural, =1 {1 sinal em atraso} other {<x id="INTERPOLATION"/> sinais em atraso}}</target>
@@ -593,10 +585,6 @@
       <trans-unit id="calendar.more" datatype="html">
         <source>+<x id="INTERPOLATION" equiv-text="{{ cell.appointments.length - 3 }}"/> more</source>
         <target>+<x id="INTERPOLATION" equiv-text="{{ cell.appointments.length - 3 }}"/> mais</target>
-      </trans-unit>
-      <trans-unit id="month.bookedHint" datatype="html">
-        <source>Done or not, future included. Cancellations and no-shows do not count.</source>
-        <target>Feitas ou por fazer, futuras incluídas. Cancelamentos e faltas não contam.</target>
       </trans-unit>
       <trans-unit id="dashboard.confirmDeposit.question" datatype="html">
         <source>Confirm that the deposit was paid? The client will get an email.</source>
@@ -1174,6 +1162,14 @@
         <source> Publish month </source>
         <target> Publicar mês </target>
       </trans-unit>
+      <trans-unit id="month.bookedClients" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {no clients booked} =1 {1 client booked} other {<x id="INTERPOLATION"/> clients booked}}</source>
+        <target>{VAR_PLURAL, plural, =0 {nenhuma cliente marcada} =1 {1 cliente marcada} other {<x id="INTERPOLATION"/> clientes marcadas}}</target>
+      </trans-unit>
+      <trans-unit id="month.bookedAppointments" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 appointment} other {<x id="INTERPOLATION"/> appointments}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 marcação} other {<x id="INTERPOLATION"/> marcações}}</target>
+      </trans-unit>
       <trans-unit id="hours.customTimes" datatype="html">
         <source>Own times on this day</source>
         <target>Horários próprios neste dia</target>
@@ -1479,7 +1475,7 @@
         <target>Horas trabalhadas, receita, despesas e lucro, mês a mês. Toque num mês para ver o detalhe.</target>
       </trans-unit>
       <trans-unit id="export.open" datatype="html">
-        <source> Export appointments </source>
+        <source>Export appointments</source>
         <target>Exportar marcações</target>
       </trans-unit>
       <trans-unit id="reports.previousYear" datatype="html">
@@ -1505,6 +1501,10 @@
       <trans-unit id="export.to" datatype="html">
         <source>To</source>
         <target>Até</target>
+      </trans-unit>
+      <trans-unit id="export.byMonth" datatype="html">
+        <source>One sheet per month</source>
+        <target>Uma folha por mês</target>
       </trans-unit>
       <trans-unit id="export.download" datatype="html">
         <source> Download (.xlsx) </source>
@@ -1538,17 +1538,17 @@
         <source>Total of the appointments</source>
         <target>Total das marcações</target>
       </trans-unit>
-      <trans-unit id="reports.agenda.totalHint" datatype="html">
-        <source>Prices added up, deposit included</source>
-        <target>Soma dos preços, com o sinal incluído</target>
+      <trans-unit id="reports.agenda.estimated" datatype="html">
+        <source>Estimated earnings</source>
+        <target>Ganho estimado</target>
       </trans-unit>
-      <trans-unit id="reports.agenda.completed" datatype="html">
-        <source>Completed so far</source>
-        <target>Concluídas até agora</target>
+      <trans-unit id="reports.agenda.received" datatype="html">
+        <source>Received so far</source>
+        <target>Recebido até agora</target>
       </trans-unit>
-      <trans-unit id="reports.agenda.completedValue" datatype="html">
-        <source>charged</source>
-        <target>cobrados</target>
+      <trans-unit id="reports.agenda.real" datatype="html">
+        <source>Real earnings</source>
+        <target>Ganho real</target>
       </trans-unit>
       <trans-unit id="reports.agenda.hint" datatype="html">
         <source> Cancellations and no-shows do not count as booked. Deposits given back, or still to give back, do not count. </source>
@@ -1594,57 +1594,9 @@
         <source>Profit per client</source>
         <target>Lucro por cliente</target>
       </trans-unit>
-      <trans-unit id="reports.table.caption" datatype="html">
-        <source>The year in numbers</source>
-        <target>O ano em números</target>
-      </trans-unit>
-      <trans-unit id="reports.table.month" datatype="html">
-        <source>Month</source>
-        <target>Mês</target>
-      </trans-unit>
-      <trans-unit id="reports.table.completed" datatype="html">
-        <source>Completed</source>
-        <target>Concluídas</target>
-      </trans-unit>
-      <trans-unit id="reports.table.hours" datatype="html">
-        <source>Hours</source>
-        <target>Horas</target>
-      </trans-unit>
-      <trans-unit id="reports.table.days" datatype="html">
-        <source>Days</source>
-        <target>Dias</target>
-      </trans-unit>
-      <trans-unit id="reports.table.perClient" datatype="html">
-        <source>Per client</source>
-        <target>Por cliente</target>
-      </trans-unit>
-      <trans-unit id="reports.table.costPerClient" datatype="html">
-        <source>Cost / client</source>
-        <target>Custo / cliente</target>
-      </trans-unit>
-      <trans-unit id="reports.table.profitPerClient" datatype="html">
-        <source>Profit / client</source>
-        <target>Lucro / cliente</target>
-      </trans-unit>
-      <trans-unit id="reports.table.trades" datatype="html">
-        <source>Trades</source>
-        <target>Trocas</target>
-      </trans-unit>
       <trans-unit id="reports.income" datatype="html">
         <source>Income</source>
         <target>Receita</target>
-      </trans-unit>
-      <trans-unit id="reports.expenses" datatype="html">
-        <source>Expenses</source>
-        <target>Despesas</target>
-      </trans-unit>
-      <trans-unit id="reports.profit" datatype="html">
-        <source>Profit</source>
-        <target>Lucro</target>
-      </trans-unit>
-      <trans-unit id="reports.note" datatype="html">
-        <source>Hours use the duration recorded when completing each appointment, or the expected duration of the service when none was recorded. Kept deposits count <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/> each. Clients, days and the averages count the completed paid appointments (a client who came twice is one client); trades stay out.</source>
-        <target>As horas usam a duração registada ao concluir cada marcação, ou a duração prevista do serviço quando não foi registada. Cada sinal retido conta <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/>. Os clientes, os dias e as médias contam as marcações pagas concluídas (uma cliente que veio duas vezes conta uma vez); as trocas ficam de fora.</target>
       </trans-unit>
       <trans-unit id="reports.fromServices" datatype="html">
         <source>from services</source>
@@ -1674,9 +1626,17 @@
         <source>Expenses ÷ clients</source>
         <target>Despesas ÷ clientes</target>
       </trans-unit>
+      <trans-unit id="reports.expenses" datatype="html">
+        <source>Expenses</source>
+        <target>Despesas</target>
+      </trans-unit>
       <trans-unit id="reports.seeExpenses" datatype="html">
         <source>See or add expenses</source>
         <target>Ver ou adicionar despesas</target>
+      </trans-unit>
+      <trans-unit id="reports.profit" datatype="html">
+        <source>Profit</source>
+        <target>Lucro</target>
       </trans-unit>
       <trans-unit id="reports.trades" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 trade} other {<x id="INTERPOLATION"/> trades}}</source>
@@ -1685,6 +1645,46 @@
       <trans-unit id="reports.tradesNote" datatype="html">
         <source>Not in the income, the hours worked or the per-hour value.</source>
         <target>Não entra na receita, nas horas trabalhadas nem no valor por hora.</target>
+      </trans-unit>
+      <trans-unit id="reports.table.completed" datatype="html">
+        <source>Completed</source>
+        <target>Concluídas</target>
+      </trans-unit>
+      <trans-unit id="reports.table.hours" datatype="html">
+        <source>Hours</source>
+        <target>Horas</target>
+      </trans-unit>
+      <trans-unit id="reports.table.caption" datatype="html">
+        <source>The year in numbers</source>
+        <target>O ano em números</target>
+      </trans-unit>
+      <trans-unit id="reports.table.month" datatype="html">
+        <source>Month</source>
+        <target>Mês</target>
+      </trans-unit>
+      <trans-unit id="reports.table.days" datatype="html">
+        <source>Days</source>
+        <target>Dias</target>
+      </trans-unit>
+      <trans-unit id="reports.table.perClient" datatype="html">
+        <source>Per client</source>
+        <target>Por cliente</target>
+      </trans-unit>
+      <trans-unit id="reports.table.costPerClient" datatype="html">
+        <source>Cost / client</source>
+        <target>Custo / cliente</target>
+      </trans-unit>
+      <trans-unit id="reports.table.profitPerClient" datatype="html">
+        <source>Profit / client</source>
+        <target>Lucro / cliente</target>
+      </trans-unit>
+      <trans-unit id="reports.table.trades" datatype="html">
+        <source>Trades</source>
+        <target>Trocas</target>
+      </trans-unit>
+      <trans-unit id="reports.note" datatype="html">
+        <source>Hours use the duration recorded when completing each appointment, or the expected duration of the service when none was recorded. Kept deposits count <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/> each. Clients, days and the averages count the completed paid appointments (a client who came twice is one client); trades stay out.</source>
+        <target>As horas usam a duração registada ao concluir cada marcação, ou a duração prevista do serviço quando não foi registada. Cada sinal retido conta <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/>. Os clientes, os dias e as médias contam as marcações pagas concluídas (uma cliente que veio duas vezes conta uma vez); as trocas ficam de fora.</target>
       </trans-unit>
       <trans-unit id="export.error.dates" datatype="html">
         <source>Choose a start date and an end date after it.</source>

@@ -477,7 +477,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">159</context>
+          <context context-type="linenumber">148</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/payments/payments.page.html</context>
@@ -794,7 +794,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">315,316</context>
+          <context context-type="linenumber">261,262</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.tradeItem" datatype="html">
@@ -1117,128 +1117,106 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">75,77</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="month.bookedClients" datatype="html">
-        <source>{VAR_PLURAL, plural, =0 {no clients booked} =1 {1 client booked} other {<x id="INTERPOLATION"/> clients booked}}</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">32,33</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
-          <context context-type="linenumber">56</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="month.bookedAppointments" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {1 appointment} other {<x id="INTERPOLATION"/> appointments}}</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">34,35</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.overdueCount" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 deposit overdue} other {<x id="INTERPOLATION"/> deposits overdue}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="linenumber">32,33</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">73,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.refundCount" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 refund to make} other {<x id="INTERPOLATION"/> refunds to make}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">37,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">89,90</context>
+          <context context-type="linenumber">78,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.showCancelled" datatype="html">
         <source>Show cancelled</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">54,57</context>
+          <context context-type="linenumber">43,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.day" datatype="html">
         <source> Day </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">60,62</context>
+          <context context-type="linenumber">49,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.week" datatype="html">
         <source> Week </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">64,66</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.month" datatype="html">
         <source> Month </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">68,70</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.label" datatype="html">
         <source>Colour legend</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.title" datatype="html">
         <source>Colours:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">99,100</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.paid" datatype="html">
         <source>Deposit paid or none needed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">100,101</context>
+          <context context-type="linenumber">89,90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.awaitingDeposit" datatype="html">
         <source>Awaiting deposit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">101,102</context>
+          <context context-type="linenumber">90,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.past" datatype="html">
         <source>Already happened</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">102,103</context>
+          <context context-type="linenumber">91,92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legend.cancelled" datatype="html">
         <source>Cancelled</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">104,108</context>
+          <context context-type="linenumber">93,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.mon" datatype="html">
         <source>Mon</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">184,185</context>
+          <context context-type="linenumber">173,174</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1253,7 +1231,7 @@
         <source>Tue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">185,186</context>
+          <context context-type="linenumber">174,175</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1268,7 +1246,7 @@
         <source>Wed</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">186,187</context>
+          <context context-type="linenumber">175,176</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1283,7 +1261,7 @@
         <source>Thu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">187,188</context>
+          <context context-type="linenumber">176,177</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1298,7 +1276,7 @@
         <source>Fri</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">188,189</context>
+          <context context-type="linenumber">177,178</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1313,7 +1291,7 @@
         <source>Sat</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">189,190</context>
+          <context context-type="linenumber">178,179</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1328,7 +1306,7 @@
         <source>Sun</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">190,192</context>
+          <context context-type="linenumber">179,181</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -1343,21 +1321,14 @@
         <source>+<x id="INTERPOLATION" equiv-text="{{ cell.appointments.length - 3 }}"/> more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.html</context>
-          <context context-type="linenumber">212,213</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="month.bookedHint" datatype="html">
-        <source>Done or not, future included. Cancellations and no-shows do not count.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.ts</context>
-          <context context-type="linenumber">180</context>
+          <context context-type="linenumber">201,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.confirmDeposit.question" datatype="html">
         <source>Confirm that the deposit was paid? The client will get an email.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.ts</context>
-          <context context-type="linenumber">252</context>
+          <context context-type="linenumber">235</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/payments/payments.page.ts</context>
@@ -1368,7 +1339,7 @@
         <source>Yes, it was paid</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.ts</context>
-          <context context-type="linenumber">253</context>
+          <context context-type="linenumber">236</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/payments/payments.page.ts</context>
@@ -1379,14 +1350,14 @@
         <source>Mark this appointment as a no-show? This cannot be undone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.ts</context>
-          <context context-type="linenumber">259</context>
+          <context context-type="linenumber">242</context>
         </context-group>
       </trans-unit>
       <trans-unit id="confirm.noShow" datatype="html">
         <source>Mark as no-show</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/calendar/calendar.page.ts</context>
-          <context context-type="linenumber">260</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="cancel.title" datatype="html">
@@ -1581,7 +1552,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">161,162</context>
+          <context context-type="linenumber">296,297</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clients.lastVisit" datatype="html">
@@ -1742,7 +1713,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">336,339</context>
+          <context context-type="linenumber">346,349</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
@@ -2302,7 +2273,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">189,190</context>
+          <context context-type="linenumber">324,325</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.empty" datatype="html">
@@ -2503,6 +2474,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
           <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="month.bookedClients" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {no clients booked} =1 {1 client booked} other {<x id="INTERPOLATION"/> clients booked}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="month.bookedAppointments" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 appointment} other {<x id="INTERPOLATION"/> appointments}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="hours.customTimes" datatype="html">
@@ -3046,441 +3031,448 @@
         </context-group>
       </trans-unit>
       <trans-unit id="export.open" datatype="html">
-        <source> Export appointments </source>
+        <source>Export appointments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">10,12</context>
+          <context context-type="linenumber">17,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.previousYear" datatype="html">
         <source>Previous year</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.nextYear" datatype="html">
         <source>Next year</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.title" datatype="html">
         <source>Export appointments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.hint" datatype="html">
         <source> An Excel file with every appointment of the period: prices, deposit and what was received. In Google Sheets: File → Import → Upload. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">27,29</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.from" datatype="html">
         <source>From</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">31,32</context>
+          <context context-type="linenumber">38,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.to" datatype="html">
         <source>To</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">36,37</context>
+          <context context-type="linenumber">43,44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="export.byMonth" datatype="html">
+        <source>One sheet per month</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">50,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.download" datatype="html">
         <source> Download (.xlsx) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">42,44</context>
+          <context context-type="linenumber">54,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.close" datatype="html">
         <source> Close </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">58,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.titleOf" datatype="html">
         <source>Agenda of <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ currentYear }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">64,65</context>
+          <context context-type="linenumber">76,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.clients" datatype="html">
         <source>Clients booked</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">67,68</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.appointments" datatype="html">
         <source>{VAR_PLURAL, plural, =0 {no appointments} =1 {1 appointment, done or not} other {<x id="INTERPOLATION"/> appointments, done or not}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.deposits" datatype="html">
         <source>Deposits received</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">74,75</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.depositsCount" datatype="html">
         <source>{VAR_PLURAL, plural, =0 {no deposits yet} =1 {1 deposit paid} other {<x id="INTERPOLATION"/> deposits paid}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">77,78</context>
+          <context context-type="linenumber">89,90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.total" datatype="html">
         <source>Total of the appointments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">81,82</context>
+          <context context-type="linenumber">93,94</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="reports.agenda.totalHint" datatype="html">
-        <source>Prices added up, deposit included</source>
+      <trans-unit id="reports.agenda.estimated" datatype="html">
+        <source>Estimated earnings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">83,85</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="reports.agenda.completed" datatype="html">
-        <source>Completed so far</source>
+      <trans-unit id="reports.agenda.received" datatype="html">
+        <source>Received so far</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">87,88</context>
+          <context context-type="linenumber">99,100</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="reports.agenda.completedValue" datatype="html">
-        <source>charged</source>
+      <trans-unit id="reports.agenda.real" datatype="html">
+        <source>Real earnings</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">90,92</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.agenda.hint" datatype="html">
         <source> Cancellations and no-shows do not count as booked. Deposits given back, or still to give back, do not count. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">95,97</context>
+          <context context-type="linenumber">105,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.chart.income" datatype="html">
         <source>Income per month</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">113,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.chart.hours" datatype="html">
         <source>Hours worked per month</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">107,108</context>
+          <context context-type="linenumber">117,118</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.yearTitle" datatype="html">
         <source>The year</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.perHour" datatype="html">
         <source>Per hour worked</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">117,118</context>
+          <context context-type="linenumber">127,128</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">240,241</context>
+          <context context-type="linenumber">186,187</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.clients" datatype="html">
         <source>Clients</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">121,122</context>
+          <context context-type="linenumber">131,132</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">156,157</context>
+          <context context-type="linenumber">175,176</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">229,230</context>
+          <context context-type="linenumber">291,292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.daysWorked" datatype="html">
         <source>Days worked</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">125,126</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">252,253</context>
+          <context context-type="linenumber">198,199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.perDay" datatype="html">
         <source>per day</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">128,129</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">255,256</context>
+          <context context-type="linenumber">201,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.averagePerClient" datatype="html">
         <source>Average per client</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">132,133</context>
+          <context context-type="linenumber">142,143</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">259,260</context>
+          <context context-type="linenumber">205,206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.costPerClient" datatype="html">
         <source>Cost per client</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">136,137</context>
+          <context context-type="linenumber">146,147</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">263,264</context>
+          <context context-type="linenumber">209,210</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.profitPerClient" datatype="html">
         <source>Profit per client</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">150</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">268</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.caption" datatype="html">
-        <source>The year in numbers</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">150,152</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.month" datatype="html">
-        <source>Month</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">153,154</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.completed" datatype="html">
-        <source>Completed</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">154,155</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">316,317</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.hours" datatype="html">
-        <source>Hours</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">155,156</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">317,318</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.days" datatype="html">
-        <source>Days</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">157,158</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.perClient" datatype="html">
-        <source>Per client</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">158,159</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.costPerClient" datatype="html">
-        <source>Cost / client</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">159,160</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.profitPerClient" datatype="html">
-        <source>Profit / client</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">160,161</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.table.trades" datatype="html">
-        <source>Trades</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">162,163</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.income" datatype="html">
         <source>Income</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">163,164</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">218,219</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">277,278</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">318,320</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.expenses" datatype="html">
-        <source>Expenses</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
           <context context-type="linenumber">164,165</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">281,282</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="reports.profit" datatype="html">
-        <source>Profit</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">165,167</context>
+          <context context-type="linenumber">223,224</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">290,291</context>
+          <context context-type="linenumber">264,266</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="reports.note" datatype="html">
-        <source>Hours use the duration recorded when completing each appointment, or the expected duration of the service when none was recorded. Kept deposits count <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/> each. Clients, days and the averages count the completed paid appointments (a client who came twice is one client); trades stay out.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">298,299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.fromServices" datatype="html">
         <source>from services</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">222,223</context>
+          <context context-type="linenumber">168,169</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.keptDeposits" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {from 1 kept deposit} other {from <x id="INTERPOLATION"/> kept deposits}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">224,225</context>
+          <context context-type="linenumber">170,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.hoursWorked" datatype="html">
         <source>Hours worked</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">233,234</context>
+          <context context-type="linenumber">179,180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.completedCount" datatype="html">
         <source>{VAR_PLURAL, plural, =0 {no appointments completed} =1 {1 appointment completed} other {<x id="INTERPOLATION"/> appointments completed}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">236,237</context>
+          <context context-type="linenumber">182,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.noShows" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 no-show} other {<x id="INTERPOLATION"/> no-shows}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">243,244</context>
+          <context context-type="linenumber">189,190</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.cancellations" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 cancellation} other {<x id="INTERPOLATION"/> cancellations}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">244,245</context>
+          <context context-type="linenumber">190,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.costPerClientHint" datatype="html">
         <source>Expenses ÷ clients</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">265,266</context>
+          <context context-type="linenumber">211,212</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.expenses" datatype="html">
+        <source>Expenses</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">227,228</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">299,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.seeExpenses" datatype="html">
         <source>See or add expenses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">287,289</context>
+          <context context-type="linenumber">233,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.profit" datatype="html">
+        <source>Profit</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">236,237</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">300,302</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.trades" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 trade} other {<x id="INTERPOLATION"/> trades}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">299,300</context>
+          <context context-type="linenumber">245,246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.tradesNote" datatype="html">
         <source>Not in the income, the hours worked or the per-hour value.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
-          <context context-type="linenumber">307,311</context>
+          <context context-type="linenumber">253,257</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.completed" datatype="html">
+        <source>Completed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">262,263</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">289,290</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.hours" datatype="html">
+        <source>Hours</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">263,264</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">290,291</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.caption" datatype="html">
+        <source>The year in numbers</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">285,287</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.month" datatype="html">
+        <source>Month</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">288,289</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.days" datatype="html">
+        <source>Days</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">292,293</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.perClient" datatype="html">
+        <source>Per client</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">293,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.costPerClient" datatype="html">
+        <source>Cost / client</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">294,295</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.profitPerClient" datatype="html">
+        <source>Profit / client</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">295,296</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.table.trades" datatype="html">
+        <source>Trades</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">297,298</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reports.note" datatype="html">
+        <source>Hours use the duration recorded when completing each appointment, or the expected duration of the service when none was recorded. Kept deposits count <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/> each. Clients, days and the averages count the completed paid appointments (a client who came twice is one client); trades stay out.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
+          <context context-type="linenumber">343,344</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.error.dates" datatype="html">
         <source>Choose a start date and an end date after it.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="export.error.failed" datatype="html">
         <source>The file could not be created. Choose a period of up to 2 years.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="activate.title" datatype="html">

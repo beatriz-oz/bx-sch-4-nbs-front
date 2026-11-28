@@ -167,24 +167,7 @@ export class CalendarPage {
     this.setView('day');
   }
 
-  /** Clients and appointments booked in the month of the selected day (from the month's agenda). */
-  readonly monthBookings = signal<{ clients: number; appointments: number; label: string } | null>(null);
-
-  private loadMonthBookings(): void {
-    const [year, month] = this.selectedDay().split('-').map(Number);
-    this.api.agenda(year, month).subscribe({
-      next: (agenda) =>
-        this.monthBookings.set({
-          clients: agenda.booked_clients,
-          appointments: agenda.booked_appointments,
-          label: $localize`:@@month.bookedHint:Done or not, future included. Cancellations and no-shows do not count.`,
-        }),
-      error: () => this.monthBookings.set(null),
-    });
-  }
-
   load(): void {
-    this.loadMonthBookings();
     const [first, last] = this.range();
     this.loading.set(true);
     this.error.set(null);
