@@ -5,10 +5,11 @@ import { filter, map } from 'rxjs';
 
 import { AuthService } from './core/auth/auth.service';
 import { rememberLanguage, SiteLanguage } from './core/language';
+import { ConfirmDialog } from './shared/confirm-dialog';
 import { LanguageChooser } from './shared/language-chooser';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguageChooser],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguageChooser, ConfirmDialog],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

@@ -134,5 +134,12 @@
         </button>
       }
     </footer>
+  } @else if (appointment().status === 'Completed') {
+    <footer class="border-t border-gray-200 p-5">
+      <button type="button" (click)="editCompleted.emit()" [disabled]="busy()" i18n="@@action.editCompleted"
+        class="w-full rounded-full border border-gray-300 px-4 py-2.5 font-medium hover:bg-gray-100 disabled:opacity-60">
+        Edit appointment
+      </button>
+    </footer>
   }
 </aside>

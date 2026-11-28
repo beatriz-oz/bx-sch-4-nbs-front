@@ -8,6 +8,7 @@ import { AdminAppointment, NailArtLevel } from '../../../core/api/types';
 import { SERVICE_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { DurationInput } from '../duration-input/duration-input';
 
 /**
  * Closes a past appointment with the price actually charged.
@@ -16,7 +17,7 @@ import { AdminApiService } from '../admin-api.service';
  */
 @Component({
   selector: 'app-complete-dialog',
-  imports: [DecimalPipe, FormsModule, StudioDatePipe],
+  imports: [DecimalPipe, FormsModule, StudioDatePipe, DurationInput],
   templateUrl: './complete-dialog.html',
   host: { '(document:keydown.escape)': 'closed.emit()' },
 })
@@ -35,13 +36,10 @@ export class CompleteDialog implements OnInit {
   readonly extraCharms = signal(0);
   readonly completeRemoval = signal(false);
   readonly finalPrice = signal('');
-  /** How long it really took: starts empty on purpose, so it is always the real time. */
-  readonly durationHours = signal<number | null>(null);
-  readonly durationMinutes = signal<number | null>(null);
+  /** How long it really took, in minutes: starts empty on purpose, so it is always the real time. */
+  readonly duration = signal<number | null>(null);
   readonly notes = signal('');
   readonly approveClient = signal(false);
-  /** Every 5 minutes: 00, 05, 10… 55. */
-  protected readonly minuteSteps = Array.from({ length: 12 }, (_, index) => index * 5);
 
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
@@ -55,8 +53,7 @@ export class CompleteDialog implements OnInit {
     this.finalPrice.set(appointment.estimated_price);
     // A trade already has the duration she planned: start from it.
     if (appointment.service === 'Trading' && appointment.duration_minutes) {
-      this.durationHours.set(Math.floor(appointment.duration_minutes / 60));
-      this.durationMinutes.set(appointment.duration_minutes % 60);
+      this.duration.set(appointment.duration_minutes);
     }
   }
 
@@ -89,13 +86,11 @@ export class CompleteDialog implements OnInit {
       this.error.set($localize`:@@complete.invalidPrice:Enter a valid price, e.g. 45 or 45.50.`);
       return;
     }
-    const hours = this.durationHours();
-    const minutes = this.durationMinutes();
-    if (hours === null || minutes === null) {
+    const duration = this.duration();
+    if (duration === null) {
       this.error.set($localize`:@@complete.durationRequired:Fill in how long it took (hours and minutes).`);
       return;
     }
-    const duration = Number(hours) * 60 + Number(minutes);
     if (duration < 15 || duration > 600) {
       this.error.set($localize`:@@complete.invalidDuration:The duration must be between 15 minutes and 10 hours.`);
       return;

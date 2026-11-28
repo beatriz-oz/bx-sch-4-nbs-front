@@ -47,6 +47,8 @@
               <p class="font-medium">{{ slot.time.slice(0, 5) }}</p>
               @if (slot.is_booked) {
                 <p i18n="@@dayEditor.booked" class="text-xs font-medium text-brand-700">Booked</p>
+              } @else if (slot.is_overlapped && slot.is_open) {
+                <p i18n="@@dayEditor.overlapped" class="text-xs font-medium text-amber-700">Closed for clients: overlaps an appointment</p>
               }
             </div>
             <button type="button" role="switch" [attr.aria-checked]="slot.is_open" (click)="toggleSlot(slot)"

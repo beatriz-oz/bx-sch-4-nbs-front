@@ -3,6 +3,8 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { catchError, debounceTime, of, Subject, switchMap } from 'rxjs';
 
+import { HttpErrorResponse } from '@angular/common/http';
+
 import { apiErrorMessage } from '../../../core/api/errors';
 import {
   AdminAppointment,
@@ -21,6 +23,19 @@ import { SERVICE_LABELS, TRADE_ITEM_LABELS } from '../../../shared/labels';
 import { AdminApiService } from '../admin-api.service';
 import { suggestPrice } from './price-suggestion';
 import { PhoneInput } from '../../../shared/phone-input';
+import { ConfirmService } from '../../../shared/confirm-dialog';
+
+/** The 409 the API sends when the time overlaps other appointments (until confirm_overlap). */
+interface OverlapDetail {
+  code: 'overlap';
+  appointments: { id: number; time: string; end: string; client: string; service: Service }[];
+}
+
+function overlapOf(error: unknown): OverlapDetail | null {
+  const detail: unknown = error instanceof HttpErrorResponse && error.status === 409 ? error.error?.detail : null;
+  const isOverlap = !!detail && typeof detail === 'object' && (detail as { code?: unknown }).code === 'overlap';
+  return isOverlap ? (detail as OverlapDetail) : null;
+}
 
 type ClientMode = 'existing' | 'new';
 
@@ -37,6 +52,7 @@ type ClientMode = 'existing' | 'new';
 })
 export class BookingDrawer implements OnInit {
   private readonly api = inject(AdminApiService);
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(NonNullableFormBuilder);
 
@@ -234,7 +250,33 @@ export class BookingDrawer implements OnInit {
     return null;
   }
 
-  submit(): void {
+  /**
+   * The API refused the time because it overlaps other appointments: shows which ones and,
+   * if she still wants it, sends the same thing again with confirm_overlap.
+   */
+  private async handleError(error: unknown, retry: () => void): Promise<void> {
+    const overlap = overlapOf(error);
+    if (!overlap) {
+      this.submitting.set(false);
+      this.error.set(apiErrorMessage(error));
+      return;
+    }
+    const proceed = await this.confirmDialog.ask({
+      title: $localize`:@@booking.overlap.title:Another appointment at this time`,
+      message: $localize`:@@booking.overlap.message:This time overlaps the appointments below. Book it anyway?`,
+      details: overlap.appointments.map(
+        (item) => `${item.time}–${item.end} · ${item.client} · ${this.serviceLabels[item.service] ?? item.service}`,
+      ),
+      confirmLabel: $localize`:@@booking.overlap.proceed:Book anyway`,
+    });
+    if (proceed) {
+      retry();
+    } else {
+      this.submitting.set(false);
+    }
+  }
+
+  submit(confirmOverlap = false): void {
     this.attempted.set(true);
     this.form.markAllAsTouched();
     this.newClient.markAllAsTouched();
@@ -257,6 +299,7 @@ export class BookingDrawer implements OnInit {
       notes: value.notes.trim() || null,
       trade_item: this.isTrading() ? value.trade_item : null,
       duration_minutes: this.isTrading() ? value.trade_duration : null,
+      confirm_overlap: confirmOverlap,
     };
 
     const current = this.appointment();
@@ -265,10 +308,7 @@ export class BookingDrawer implements OnInit {
       this.error.set(null);
       this.api.change(current.id, details).subscribe({
         next: (appointment) => this.changed.emit(appointment),
-        error: (error: unknown) => {
-          this.submitting.set(false);
-          this.error.set(apiErrorMessage(error));
-        },
+        error: (error: unknown) => this.handleError(error, () => this.submit(true)),
       });
       return;
     }
@@ -294,10 +334,7 @@ export class BookingDrawer implements OnInit {
     this.error.set(null);
     this.api.book(data).subscribe({
       next: (appointment) => this.booked.emit(appointment),
-      error: (error: unknown) => {
-        this.submitting.set(false);
-        this.error.set(apiErrorMessage(error));
-      },
+      error: (error: unknown) => this.handleError(error, () => this.submit(true)),
     });
   }
 }

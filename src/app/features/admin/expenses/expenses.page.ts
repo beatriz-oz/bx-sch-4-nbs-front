@@ -9,6 +9,7 @@ import { studioToday } from '../../../core/dates';
 import { EXPENSE_CATEGORY_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 /**
  * What the studio spent, month by month. The reports subtract it from the income
@@ -20,6 +21,7 @@ import { AdminApiService } from '../admin-api.service';
   templateUrl: './expenses.page.html',
 })
 export class ExpensesPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
   private readonly fb = inject(NonNullableFormBuilder);
 
@@ -125,9 +127,9 @@ export class ExpensesPage {
     });
   }
 
-  remove(expense: Expense): void {
+  async remove(expense: Expense): Promise<void> {
     const question = $localize`:@@expenses.removeQuestion:Remove "${expense.description}:description:"?`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.remove:Remove`, danger: true }))) {
       return;
     }
     this.api.removeExpense(expense.id).subscribe({

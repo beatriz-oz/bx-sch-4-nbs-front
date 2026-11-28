@@ -24,11 +24,14 @@ export class ReportsPage {
   protected readonly categoryLabels = EXPENSE_CATEGORY_LABELS;
   protected readonly tradeItemLabels = TRADE_ITEM_LABELS;
   protected readonly formatDuration = formatDuration;
-  private readonly currentYear = Number(studioToday().slice(0, 4));
+  protected readonly currentYear = Number(studioToday().slice(0, 4));
+  private readonly currentMonthNumber = Number(studioToday().slice(5, 7));
 
   readonly year = signal(this.currentYear);
   readonly month = signal(Number(studioToday().slice(5, 7)));
   readonly report = signal<YearReport | null>(null);
+  /** This month's numbers, for the agenda card: kept while other years are looked at. */
+  readonly currentMonth = signal<YearReport['months'][number] | null>(null);
   readonly error = signal<string | null>(null);
 
   // --- export to a spreadsheet ---
@@ -45,6 +48,12 @@ export class ReportsPage {
   readonly monthNames = Array.from({ length: 12 }, (_, index) =>
     new Intl.DateTimeFormat(this.locale, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, index, 15))),
   );
+
+  /** "November" / "Novembro": the month's name with a capital, for the middle of a sentence. */
+  monthTitle(month: number): string {
+    const name = this.monthNames[month - 1];
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
 
   readonly selected = computed(() => this.report()?.months[this.month() - 1] ?? null);
   readonly revenues = computed(() => (this.report()?.months ?? []).map((m) => Number(m.total_revenue)));
@@ -102,6 +111,12 @@ export class ReportsPage {
     });
   }
 
+  /** A month tapped in a chart or in the table: its card (at the bottom of the page) comes into view. */
+  showMonth(month: number): void {
+    this.month.set(month);
+    setTimeout(() => document.getElementById('month-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
   moveYear(direction: -1 | 1): void {
     this.year.update((year) => year + direction);
     this.month.set(direction > 0 ? 1 : 12);
@@ -111,7 +126,12 @@ export class ReportsPage {
   load(): void {
     this.error.set(null);
     this.api.yearReport(this.year()).subscribe({
-      next: (report) => this.report.set(report),
+      next: (report) => {
+        this.report.set(report);
+        if (this.year() === this.currentYear) {
+          this.currentMonth.set(report.months[this.currentMonthNumber - 1] ?? null);
+        }
+      },
       error: (error: unknown) => this.error.set(apiErrorMessage(error)),
     });
   }

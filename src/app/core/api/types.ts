@@ -44,6 +44,7 @@ export type PriceList = Schemas['PriceList'];
 export type AdminAppointment = Schemas['AdminAppointmentResult'];
 export type StudioAppointment = Schemas['StudioAppointment'];
 export type StudioAppointmentDetails = Schemas['StudioAppointmentDetails'];
+export type CompletedAppointmentDetails = Schemas['CompletedAppointmentDetails'];
 export type NewClient = Schemas['NewClient'];
 export type Client = Schemas['ClientResult'];
 export type StudioCancellation = Schemas['StudioCancellation'];

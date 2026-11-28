@@ -6,6 +6,7 @@ import { NewPreApprovedInstagram, PreApprovedInstagram } from '../../../core/api
 import { PhoneInput } from '../../../shared/phone-input';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 /**
  * The Instagram handles allowed to book for the first time.
@@ -19,6 +20,7 @@ import { AdminApiService } from '../admin-api.service';
   templateUrl: './pre-approved.page.html',
 })
 export class PreApprovedPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   readonly entries = signal<PreApprovedInstagram[]>([]);
@@ -122,9 +124,9 @@ export class PreApprovedPage {
     });
   }
 
-  remove(entry: PreApprovedInstagram): void {
+  async remove(entry: PreApprovedInstagram): Promise<void> {
     const question = $localize`:@@preApproved.remove.question:Remove @${entry.instagram}:handle:? She will no longer be able to check in.`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.remove:Remove`, danger: true }))) {
       return;
     }
     this.api.removePreApproved(entry.id).subscribe({

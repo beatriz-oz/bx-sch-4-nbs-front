@@ -61,35 +61,11 @@
           <span i18n="@@complete.removal">Complete removal (nails from another professional)</span>
         </label>
       </div>
-
-      <button
-        type="button"
-        (click)="recalculate()"
-        [disabled]="busy()"
-        i18n="@@complete.recalculate"
-        class="mt-3 w-full rounded-lg border border-brand-300 px-4 py-2 text-sm text-brand-700 hover:bg-brand-50 disabled:opacity-60"
-      >
-        Recalculate price
-      </button>
     }
 
     <div class="mt-4 text-sm">
       <span i18n="@@complete.duration" class="mb-1 block font-medium">How long it took</span>
-      <div class="flex items-center gap-2">
-        <input type="number" min="0" max="10" [ngModel]="durationHours()" (ngModelChange)="durationHours.set($event)"
-          aria-label="Hours" i18n-aria-label="@@complete.durationHours" placeholder="0"
-          class="w-20 rounded-lg border border-gray-300 px-3 py-2 text-right" />
-        <span>h</span>
-        <select [ngModel]="durationMinutes()" (ngModelChange)="durationMinutes.set($event)"
-          aria-label="Minutes" i18n-aria-label="@@complete.durationMinutes"
-          class="rounded-lg border border-gray-300 px-3 py-2">
-          <option [ngValue]="null" disabled>--</option>
-          @for (step of minuteSteps; track step) {
-            <option [ngValue]="step">{{ step < 10 ? '0' + step : step }}</option>
-          }
-        </select>
-        <span>min</span>
-      </div>
+      <app-duration-input [minutes]="duration()" (minutesChange)="duration.set($event)" />
       <span class="mt-1 block text-xs text-gray-500">
         <ng-container i18n="@@complete.durationExpected">Expected: {{ appointment().duration_minutes / 60 | number: '1.0-1' }}h. Used in the reports for the hours worked.</ng-container>
       </span>
@@ -118,6 +94,18 @@
         <ng-container i18n="@@complete.estimated">Estimated when booked: {{ appointment().estimated_price }} €</ng-container>
       </span>
     </label>
+    <!-- After the price it changes: recalculates it from the details above (nail art, broken nails…) -->
+    @if (hasDetails()) {
+      <button
+        type="button"
+        (click)="recalculate()"
+        [disabled]="busy()"
+        i18n="@@complete.recalculate"
+        class="mt-3 w-full rounded-lg border border-brand-300 px-4 py-2 text-sm text-brand-700 hover:bg-brand-50 disabled:opacity-60"
+      >
+        Recalculate price
+      </button>
+    }
     }
 
     @if (!appointment().client.is_active && !appointment().client.approved) {

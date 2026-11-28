@@ -185,6 +185,10 @@
             <div class="text-right">
               <p class="font-semibold">{{ (appointment.final_price ?? appointment.estimated_price) | currency: 'EUR' }}</p>
               <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700">{{ statusLabels[appointment.status] }}</span>
+              @if (appointment.status === 'Completed') {
+                <button type="button" (click)="toEditCompleted.set(appointment)" i18n="@@profile.editAppointment"
+                  class="mt-2 block w-full text-right text-xs font-medium text-brand-700 hover:underline">Edit</button>
+              }
             </div>
           </div>
           @if (appointment.cancellation_reason) {
@@ -224,3 +228,7 @@
     <p i18n="@@dashboard.loading" class="mt-6 text-gray-500">Loading…</p>
   }
 </div>
+
+@if (toEditCompleted(); as appointment) {
+  <app-completed-edit-dialog [appointment]="appointment" (saved)="completedEdited()" (closed)="toEditCompleted.set(null)" />
+}

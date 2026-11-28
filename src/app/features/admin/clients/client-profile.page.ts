@@ -3,11 +3,13 @@ import { Component, computed, effect, inject, input, OnInit, signal } from '@ang
 import { RouterLink } from '@angular/router';
 
 import { apiErrorMessage } from '../../../core/api/errors';
-import { AppointmentStatus, ClientProfile, Service } from '../../../core/api/types';
+import { AdminAppointment, AppointmentStatus, ClientProfile, Service } from '../../../core/api/types';
 import { CANCELLATION_LABELS, SERVICE_LABELS, STATUS_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
 import { formatDuration } from '../reports/report-format';
+import { ConfirmService } from '../../../shared/confirm-dialog';
+import { CompletedEditDialog } from '../completed-edit-dialog/completed-edit-dialog';
 
 /** The history filter: by what happened to the appointment. */
 type HistoryStatus = 'all' | 'upcoming' | 'Completed' | 'Cancelled' | 'No_show';
@@ -20,10 +22,11 @@ const HISTORY_PAGE_SIZE = 4;
 /** One client: her details, the studio's notes, totals, whether she may come back, and every appointment. */
 @Component({
   selector: 'app-client-profile-page',
-  imports: [CurrencyPipe, RouterLink, StudioDatePipe],
+  imports: [CurrencyPipe, RouterLink, StudioDatePipe, CompletedEditDialog],
   templateUrl: './client-profile.page.html',
 })
 export class ClientProfilePage implements OnInit {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   /** From the route (/admin/clients/:id), thanks to withComponentInputBinding. */
@@ -35,6 +38,8 @@ export class ClientProfilePage implements OnInit {
   protected readonly formatDuration = formatDuration;
 
   readonly profile = signal<ClientProfile | null>(null);
+  /** A completed appointment being fixed (service, price, duration…). */
+  readonly toEditCompleted = signal<AdminAppointment | null>(null);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
 
@@ -105,13 +110,23 @@ export class ClientProfilePage implements OnInit {
   protected readonly notesMax = 2000;
 
   ngOnInit(): void {
+    this.load();
+  }
+
+  /** After fixing a completed appointment: reloaded, as the total spent may have changed too. */
+  completedEdited(): void {
+    this.toEditCompleted.set(null);
+    this.load();
+  }
+
+  private load(): void {
     this.api.clientProfile(Number(this.id())).subscribe({
       next: (profile) => this.profile.set(profile),
       error: (error: unknown) => this.error.set(apiErrorMessage(error)),
     });
   }
 
-  toggleApproval(): void {
+  async toggleApproval(): Promise<void> {
     const profile = this.profile();
     if (!profile) {
       return;
@@ -120,7 +135,7 @@ export class ClientProfilePage implements OnInit {
     const question = approve
       ? $localize`:@@profile.approve.question:Allow ${profile.client.name}:name: to create a password and book again?`
       : $localize`:@@profile.revoke.question:Stop allowing ${profile.client.name}:name: to create a password? She will not be able to book again.`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: approve ? $localize`:@@confirm.approve:Allow` : $localize`:@@confirm.revoke:Stop allowing`, danger: !approve }))) {
       return;
     }
     this.saving.set(true);

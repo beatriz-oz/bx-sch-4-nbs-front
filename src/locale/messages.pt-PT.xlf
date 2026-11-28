@@ -298,6 +298,10 @@
         <source> Cancel </source>
         <target> Cancelar </target>
       </trans-unit>
+      <trans-unit id="action.editCompleted" datatype="html">
+        <source> Edit appointment </source>
+        <target>Editar marcação</target>
+      </trans-unit>
       <trans-unit id="booking.editTitle" datatype="html">
         <source>Change appointment</source>
         <target>Alterar marcação</target>
@@ -474,6 +478,18 @@
         <source>Check the date, time and price.</source>
         <target>Verifique a data, a hora e o preço.</target>
       </trans-unit>
+      <trans-unit id="booking.overlap.title" datatype="html">
+        <source>Another appointment at this time</source>
+        <target>Já há uma marcação a esta hora</target>
+      </trans-unit>
+      <trans-unit id="booking.overlap.message" datatype="html">
+        <source>This time overlaps the appointments below. Book it anyway?</source>
+        <target>Este horário sobrepõe-se às marcações abaixo. Marcar mesmo assim?</target>
+      </trans-unit>
+      <trans-unit id="booking.overlap.proceed" datatype="html">
+        <source>Book anyway</source>
+        <target>Marcar mesmo assim</target>
+      </trans-unit>
       <trans-unit id="calendar.today" datatype="html">
         <source> Today </source>
         <target> Hoje </target>
@@ -489,6 +505,14 @@
       <trans-unit id="calendar.new" datatype="html">
         <source> + New appointment </source>
         <target> + Nova marcação </target>
+      </trans-unit>
+      <trans-unit id="month.bookedClients" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {no clients booked} =1 {1 client booked} other {<x id="INTERPOLATION"/> clients booked}}</source>
+        <target>{VAR_PLURAL, plural, =0 {nenhuma cliente marcada} =1 {1 cliente marcada} other {<x id="INTERPOLATION"/> clientes marcadas}}</target>
+      </trans-unit>
+      <trans-unit id="month.bookedAppointments" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 appointment} other {<x id="INTERPOLATION"/> appointments}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 marcação} other {<x id="INTERPOLATION"/> marcações}}</target>
       </trans-unit>
       <trans-unit id="dashboard.overdueCount" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 deposit overdue} other {<x id="INTERPOLATION"/> deposits overdue}}</source>
@@ -570,13 +594,25 @@
         <source>+<x id="INTERPOLATION" equiv-text="{{ cell.appointments.length - 3 }}"/> more</source>
         <target>+<x id="INTERPOLATION" equiv-text="{{ cell.appointments.length - 3 }}"/> mais</target>
       </trans-unit>
+      <trans-unit id="month.bookedHint" datatype="html">
+        <source>Done or not, future included. Cancellations and no-shows do not count.</source>
+        <target>Feitas ou por fazer, futuras incluídas. Cancelamentos e faltas não contam.</target>
+      </trans-unit>
       <trans-unit id="dashboard.confirmDeposit.question" datatype="html">
         <source>Confirm that the deposit was paid? The client will get an email.</source>
         <target>Confirmar que o sinal foi pago? A cliente vai receber um email.</target>
       </trans-unit>
+      <trans-unit id="confirm.depositPaid" datatype="html">
+        <source>Yes, it was paid</source>
+        <target>Sim, foi pago</target>
+      </trans-unit>
       <trans-unit id="dashboard.noShow.question" datatype="html">
         <source>Mark this appointment as a no-show? This cannot be undone.</source>
         <target>Marcar esta marcação como falta? Não é possível desfazer.</target>
+      </trans-unit>
+      <trans-unit id="confirm.noShow" datatype="html">
+        <source>Mark as no-show</source>
+        <target>Marcar como falta</target>
       </trans-unit>
       <trans-unit id="cancel.title" datatype="html">
         <source>Cancel appointment</source>
@@ -710,6 +746,10 @@
         <source>All services</source>
         <target>Todos os serviços</target>
       </trans-unit>
+      <trans-unit id="profile.editAppointment" datatype="html">
+        <source>Edit</source>
+        <target>Editar</target>
+      </trans-unit>
       <trans-unit id="history.noMatch" datatype="html">
         <source>No appointment matches this filter.</source>
         <target>Nenhuma marcação corresponde a este filtro.</target>
@@ -741,6 +781,14 @@
       <trans-unit id="profile.revoke.question" datatype="html">
         <source>Stop allowing <x id="name" equiv-text="profile.client.name"/> to create a password? She will not be able to book again.</source>
         <target>Deixar de permitir que <x id="name" equiv-text="profile.client.name"/> crie uma palavra-passe? Ela não vai poder voltar a marcar.</target>
+      </trans-unit>
+      <trans-unit id="confirm.approve" datatype="html">
+        <source>Allow</source>
+        <target>Permitir</target>
+      </trans-unit>
+      <trans-unit id="confirm.revoke" datatype="html">
+        <source>Stop allowing</source>
+        <target>Deixar de permitir</target>
       </trans-unit>
       <trans-unit id="clients.subtitle" datatype="html">
         <source> Registered clients have a password. Pending ones only booked once, or were added by you, and have not created a password yet. </source>
@@ -806,6 +854,10 @@
         <source>Delete <x id="name" equiv-text="name"/>? This cannot be undone.</source>
         <target>Apagar <x id="name" equiv-text="name"/>? Não é possível desfazer.</target>
       </trans-unit>
+      <trans-unit id="confirm.delete" datatype="html">
+        <source>Delete</source>
+        <target>Apagar</target>
+      </trans-unit>
       <trans-unit id="complete.title" datatype="html">
         <source>Complete appointment</source>
         <target>Concluir marcação</target>
@@ -818,21 +870,9 @@
         <source>Complete removal (nails from another professional)</source>
         <target>Remoção completa (unhas de outra profissional)</target>
       </trans-unit>
-      <trans-unit id="complete.recalculate" datatype="html">
-        <source> Recalculate price </source>
-        <target> Recalcular preço </target>
-      </trans-unit>
       <trans-unit id="complete.duration" datatype="html">
         <source>How long it took</source>
         <target>Quanto tempo demorou</target>
-      </trans-unit>
-      <trans-unit id="complete.durationHours" datatype="html">
-        <source>Hours</source>
-        <target>Horas</target>
-      </trans-unit>
-      <trans-unit id="complete.durationMinutes" datatype="html">
-        <source>Minutes</source>
-        <target>Minutos</target>
       </trans-unit>
       <trans-unit id="complete.durationExpected" datatype="html">
         <source>Expected: <x id="INTERPOLATION" equiv-text="{{ appointment().duration_minutes / 60 | number: &apos;1.0-1&apos; }}"/>h. Used in the reports for the hours worked.</source>
@@ -862,6 +902,10 @@
         <source>Estimated when booked: <x id="INTERPOLATION" equiv-text="{{ appointment().estimated_price }}"/> €</source>
         <target>Estimado na marcação: <x id="INTERPOLATION" equiv-text="{{ appointment().estimated_price }}"/> €</target>
       </trans-unit>
+      <trans-unit id="complete.recalculate" datatype="html">
+        <source> Recalculate price </source>
+        <target> Recalcular preço </target>
+      </trans-unit>
       <trans-unit id="complete.approve" datatype="html">
         <source>She can come back</source>
         <target>Ela pode voltar</target>
@@ -885,6 +929,62 @@
       <trans-unit id="complete.invalidDuration" datatype="html">
         <source>The duration must be between 15 minutes and 10 hours.</source>
         <target>A duração tem de estar entre 15 minutos e 10 horas.</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.title" datatype="html">
+        <source>Edit completed appointment</source>
+        <target>Editar marcação concluída</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.hint" datatype="html">
+        <source>To fix what was recorded. The client gets no email.</source>
+        <target>Para corrigir o que ficou registado. A cliente não recebe email.</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.day" datatype="html">
+        <source>Day</source>
+        <target>Dia</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.time" datatype="html">
+        <source>Time</source>
+        <target>Hora</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.service" datatype="html">
+        <source>Service</source>
+        <target>Serviço</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.tradeItemLabel" datatype="html">
+        <source>What was traded</source>
+        <target>O que foi trocado</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.size" datatype="html">
+        <source>Nail size</source>
+        <target>Tamanho das unhas</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.otherProfessional" datatype="html">
+        <source>Nails from another professional</source>
+        <target>Unhas de outra profissional</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.notesRequired" datatype="html">
+        <source>Description of the service</source>
+        <target>Descrição do serviço</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.notes" datatype="html">
+        <source>Booking notes (optional)</source>
+        <target>Notas da marcação (opcional)</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.whenRequired" datatype="html">
+        <source>Fill in the day and the time.</source>
+        <target>Preencha o dia e a hora.</target>
+      </trans-unit>
+      <trans-unit id="completedEdit.tradeItem" datatype="html">
+        <source>Choose what was traded (nails or press-ons).</source>
+        <target>Escolha o que foi trocado (unhas ou press-ons).</target>
+      </trans-unit>
+      <trans-unit id="complete.durationHours" datatype="html">
+        <source>Hours</source>
+        <target>Horas</target>
+      </trans-unit>
+      <trans-unit id="complete.durationMinutes" datatype="html">
+        <source>Minutes</source>
+        <target>Minutos</target>
       </trans-unit>
       <trans-unit id="expenses.title" datatype="html">
         <source>Expenses</source>
@@ -970,6 +1070,10 @@
         <source>Remove &quot;<x id="description" equiv-text="expense.description"/>&quot;?</source>
         <target>Remover &quot;<x id="description" equiv-text="expense.description"/>&quot;?</target>
       </trans-unit>
+      <trans-unit id="confirm.remove" datatype="html">
+        <source>Remove</source>
+        <target>Remover</target>
+      </trans-unit>
       <trans-unit id="dayEditor.subtitle" datatype="html">
         <source>Opening for clients</source>
         <target>Abertura para clientes</target>
@@ -993,6 +1097,10 @@
       <trans-unit id="dayEditor.booked" datatype="html">
         <source>Booked</source>
         <target>Marcado</target>
+      </trans-unit>
+      <trans-unit id="dayEditor.overlapped" datatype="html">
+        <source>Closed for clients: overlaps an appointment</source>
+        <target>Fechado para clientes: sobrepõe-se a uma marcação</target>
       </trans-unit>
       <trans-unit id="dayEditor.bookedNote" datatype="html">
         <source> Closing a booked slot does not cancel the appointment: cancel it in the calendar if needed. </source>
@@ -1082,6 +1190,10 @@
         <source>Booked</source>
         <target>Marcado</target>
       </trans-unit>
+      <trans-unit id="hours.legend.overlapped" datatype="html">
+        <source>Closed for clients: overlaps an appointment</source>
+        <target>Fechado para clientes: sobrepõe-se a uma marcação</target>
+      </trans-unit>
       <trans-unit id="hours.legend.closed" datatype="html">
         <source>Closed</source>
         <target>Fechado</target>
@@ -1106,6 +1218,10 @@
         <source>Email the regular clients that this month is open?</source>
         <target>Enviar um email às clientes habituais a dizer que este mês está aberto?</target>
       </trans-unit>
+      <trans-unit id="confirm.send" datatype="html">
+        <source>Send email</source>
+        <target>Enviar email</target>
+      </trans-unit>
       <trans-unit id="hours.notified" datatype="html">
         <source>Email sent to <x id="count" equiv-text="notified.notified_clients"/> regular client(s).</source>
         <target>Email enviado a <x id="count" equiv-text="notified.notified_clients"/> cliente(s) habitual(is).</target>
@@ -1113,6 +1229,10 @@
       <trans-unit id="hours.publish.question" datatype="html">
         <source>Publish this month? Clients will be able to book it. The email to the regular clients is a separate button, for when you choose.</source>
         <target>Publicar este mês? As clientes vão poder marcar. O email às clientes habituais é um botão à parte, para quando quiser.</target>
+      </trans-unit>
+      <trans-unit id="confirm.publish" datatype="html">
+        <source>Publish</source>
+        <target>Publicar</target>
       </trans-unit>
       <trans-unit id="hours.published" datatype="html">
         <source>Published: clients can book it now. Tell the regular clients by email whenever you want.</source>
@@ -1173,6 +1293,10 @@
       <trans-unit id="payments.refund.question" datatype="html">
         <source>Confirm that you gave the deposit back to <x id="name" equiv-text="appointment.client.name"/>?</source>
         <target>Confirmar que devolveu o sinal a <x id="name" equiv-text="appointment.client.name"/>?</target>
+      </trans-unit>
+      <trans-unit id="confirm.refunded" datatype="html">
+        <source>Yes, I gave it back</source>
+        <target>Sim, devolvi</target>
       </trans-unit>
       <trans-unit id="policies.title" datatype="html">
         <source>Booking policies</source>
@@ -1390,9 +1514,9 @@
         <source> Close </source>
         <target>Fechar</target>
       </trans-unit>
-      <trans-unit id="reports.agenda.title" datatype="html">
-        <source>The month&apos;s agenda</source>
-        <target>A agenda do mês</target>
+      <trans-unit id="reports.agenda.titleOf" datatype="html">
+        <source>Agenda of <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ currentYear }}"/></source>
+        <target>Agenda de <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ currentYear }}"/></target>
       </trans-unit>
       <trans-unit id="reports.agenda.clients" datatype="html">
         <source>Clients booked</source>
@@ -1418,45 +1542,37 @@
         <source>Prices added up, deposit included</source>
         <target>Soma dos preços, com o sinal incluído</target>
       </trans-unit>
+      <trans-unit id="reports.agenda.completed" datatype="html">
+        <source>Completed so far</source>
+        <target>Concluídas até agora</target>
+      </trans-unit>
+      <trans-unit id="reports.agenda.completedValue" datatype="html">
+        <source>charged</source>
+        <target>cobrados</target>
+      </trans-unit>
       <trans-unit id="reports.agenda.hint" datatype="html">
         <source> Cancellations and no-shows do not count as booked. Deposits given back, or still to give back, do not count. </source>
         <target>As canceladas e as faltas não contam como marcadas. Os sinais devolvidos, ou ainda por devolver, não contam.</target>
       </trans-unit>
-      <trans-unit id="reports.income" datatype="html">
-        <source>Income</source>
-        <target>Receita</target>
+      <trans-unit id="reports.chart.income" datatype="html">
+        <source>Income per month</source>
+        <target>Receita por mês</target>
       </trans-unit>
-      <trans-unit id="reports.fromServices" datatype="html">
-        <source>from services</source>
-        <target>dos serviços</target>
+      <trans-unit id="reports.chart.hours" datatype="html">
+        <source>Hours worked per month</source>
+        <target>Horas trabalhadas por mês</target>
       </trans-unit>
-      <trans-unit id="reports.keptDeposits" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {from 1 kept deposit} other {from <x id="INTERPOLATION"/> kept deposits}}</source>
-        <target>{VAR_PLURAL, plural, =1 {de 1 sinal retido} other {de <x id="INTERPOLATION"/> sinais retidos}}</target>
-      </trans-unit>
-      <trans-unit id="reports.clients" datatype="html">
-        <source>Clients</source>
-        <target>Clientes</target>
-      </trans-unit>
-      <trans-unit id="reports.hoursWorked" datatype="html">
-        <source>Hours worked</source>
-        <target>Horas trabalhadas</target>
-      </trans-unit>
-      <trans-unit id="reports.completedCount" datatype="html">
-        <source>{VAR_PLURAL, plural, =0 {no appointments completed} =1 {1 appointment completed} other {<x id="INTERPOLATION"/> appointments completed}}</source>
-        <target>{VAR_PLURAL, plural, =0 {nenhuma marcação concluída} =1 {1 marcação concluída} other {<x id="INTERPOLATION"/> marcações concluídas}}</target>
+      <trans-unit id="reports.yearTitle" datatype="html">
+        <source>The year</source>
+        <target>O ano</target>
       </trans-unit>
       <trans-unit id="reports.perHour" datatype="html">
         <source>Per hour worked</source>
         <target>Por hora trabalhada</target>
       </trans-unit>
-      <trans-unit id="reports.noShows" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {1 no-show} other {<x id="INTERPOLATION"/> no-shows}}</source>
-        <target>{VAR_PLURAL, plural, =1 {1 falta} other {<x id="INTERPOLATION"/> faltas}}</target>
-      </trans-unit>
-      <trans-unit id="reports.cancellations" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {1 cancellation} other {<x id="INTERPOLATION"/> cancellations}}</source>
-        <target>{VAR_PLURAL, plural, =1 {1 cancelamento} other {<x id="INTERPOLATION"/> cancelamentos}}</target>
+      <trans-unit id="reports.clients" datatype="html">
+        <source>Clients</source>
+        <target>Clientes</target>
       </trans-unit>
       <trans-unit id="reports.daysWorked" datatype="html">
         <source>Days worked</source>
@@ -1474,53 +1590,9 @@
         <source>Cost per client</source>
         <target>Custo por cliente</target>
       </trans-unit>
-      <trans-unit id="reports.costPerClientHint" datatype="html">
-        <source>Expenses ÷ clients</source>
-        <target>Despesas ÷ clientes</target>
-      </trans-unit>
       <trans-unit id="reports.profitPerClient" datatype="html">
         <source>Profit per client</source>
         <target>Lucro por cliente</target>
-      </trans-unit>
-      <trans-unit id="reports.expenses" datatype="html">
-        <source>Expenses</source>
-        <target>Despesas</target>
-      </trans-unit>
-      <trans-unit id="reports.seeExpenses" datatype="html">
-        <source>See or add expenses</source>
-        <target>Ver ou adicionar despesas</target>
-      </trans-unit>
-      <trans-unit id="reports.profit" datatype="html">
-        <source>Profit</source>
-        <target>Lucro</target>
-      </trans-unit>
-      <trans-unit id="reports.trades" datatype="html">
-        <source>{VAR_PLURAL, plural, =1 {1 trade} other {<x id="INTERPOLATION"/> trades}}</source>
-        <target>{VAR_PLURAL, plural, =1 {1 troca} other {<x id="INTERPOLATION"/> trocas}}</target>
-      </trans-unit>
-      <trans-unit id="reports.tradesNote" datatype="html">
-        <source>Not in the income, the hours worked or the per-hour value.</source>
-        <target>Não entra na receita, nas horas trabalhadas nem no valor por hora.</target>
-      </trans-unit>
-      <trans-unit id="reports.table.completed" datatype="html">
-        <source>Completed</source>
-        <target>Concluídas</target>
-      </trans-unit>
-      <trans-unit id="reports.table.hours" datatype="html">
-        <source>Hours</source>
-        <target>Horas</target>
-      </trans-unit>
-      <trans-unit id="reports.chart.income" datatype="html">
-        <source>Income per month</source>
-        <target>Receita por mês</target>
-      </trans-unit>
-      <trans-unit id="reports.chart.hours" datatype="html">
-        <source>Hours worked per month</source>
-        <target>Horas trabalhadas por mês</target>
-      </trans-unit>
-      <trans-unit id="reports.yearTitle" datatype="html">
-        <source>The year</source>
-        <target>O ano</target>
       </trans-unit>
       <trans-unit id="reports.table.caption" datatype="html">
         <source>The year in numbers</source>
@@ -1529,6 +1601,14 @@
       <trans-unit id="reports.table.month" datatype="html">
         <source>Month</source>
         <target>Mês</target>
+      </trans-unit>
+      <trans-unit id="reports.table.completed" datatype="html">
+        <source>Completed</source>
+        <target>Concluídas</target>
+      </trans-unit>
+      <trans-unit id="reports.table.hours" datatype="html">
+        <source>Hours</source>
+        <target>Horas</target>
       </trans-unit>
       <trans-unit id="reports.table.days" datatype="html">
         <source>Days</source>
@@ -1550,9 +1630,61 @@
         <source>Trades</source>
         <target>Trocas</target>
       </trans-unit>
+      <trans-unit id="reports.income" datatype="html">
+        <source>Income</source>
+        <target>Receita</target>
+      </trans-unit>
+      <trans-unit id="reports.expenses" datatype="html">
+        <source>Expenses</source>
+        <target>Despesas</target>
+      </trans-unit>
+      <trans-unit id="reports.profit" datatype="html">
+        <source>Profit</source>
+        <target>Lucro</target>
+      </trans-unit>
       <trans-unit id="reports.note" datatype="html">
         <source>Hours use the duration recorded when completing each appointment, or the expected duration of the service when none was recorded. Kept deposits count <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/> each. Clients, days and the averages count the completed paid appointments (a client who came twice is one client); trades stay out.</source>
         <target>As horas usam a duração registada ao concluir cada marcação, ou a duração prevista do serviço quando não foi registada. Cada sinal retido conta <x id="INTERPOLATION" equiv-text="{{ data.deposit_amount | currency: &apos;EUR&apos; }}"/>. Os clientes, os dias e as médias contam as marcações pagas concluídas (uma cliente que veio duas vezes conta uma vez); as trocas ficam de fora.</target>
+      </trans-unit>
+      <trans-unit id="reports.fromServices" datatype="html">
+        <source>from services</source>
+        <target>dos serviços</target>
+      </trans-unit>
+      <trans-unit id="reports.keptDeposits" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {from 1 kept deposit} other {from <x id="INTERPOLATION"/> kept deposits}}</source>
+        <target>{VAR_PLURAL, plural, =1 {de 1 sinal retido} other {de <x id="INTERPOLATION"/> sinais retidos}}</target>
+      </trans-unit>
+      <trans-unit id="reports.hoursWorked" datatype="html">
+        <source>Hours worked</source>
+        <target>Horas trabalhadas</target>
+      </trans-unit>
+      <trans-unit id="reports.completedCount" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {no appointments completed} =1 {1 appointment completed} other {<x id="INTERPOLATION"/> appointments completed}}</source>
+        <target>{VAR_PLURAL, plural, =0 {nenhuma marcação concluída} =1 {1 marcação concluída} other {<x id="INTERPOLATION"/> marcações concluídas}}</target>
+      </trans-unit>
+      <trans-unit id="reports.noShows" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 no-show} other {<x id="INTERPOLATION"/> no-shows}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 falta} other {<x id="INTERPOLATION"/> faltas}}</target>
+      </trans-unit>
+      <trans-unit id="reports.cancellations" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 cancellation} other {<x id="INTERPOLATION"/> cancellations}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 cancelamento} other {<x id="INTERPOLATION"/> cancelamentos}}</target>
+      </trans-unit>
+      <trans-unit id="reports.costPerClientHint" datatype="html">
+        <source>Expenses ÷ clients</source>
+        <target>Despesas ÷ clientes</target>
+      </trans-unit>
+      <trans-unit id="reports.seeExpenses" datatype="html">
+        <source>See or add expenses</source>
+        <target>Ver ou adicionar despesas</target>
+      </trans-unit>
+      <trans-unit id="reports.trades" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 trade} other {<x id="INTERPOLATION"/> trades}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 troca} other {<x id="INTERPOLATION"/> trocas}}</target>
+      </trans-unit>
+      <trans-unit id="reports.tradesNote" datatype="html">
+        <source>Not in the income, the hours worked or the per-hour value.</source>
+        <target>Não entra na receita, nas horas trabalhadas nem no valor por hora.</target>
       </trans-unit>
       <trans-unit id="export.error.dates" datatype="html">
         <source>Choose a start date and an end date after it.</source>
@@ -2341,6 +2473,18 @@
       <trans-unit id="phoneChange.error.invalid" datatype="html">
         <source>This phone number is not valid.</source>
         <target>Este número não é válido.</target>
+      </trans-unit>
+      <trans-unit id="confirm.title" datatype="html">
+        <source>Are you sure?</source>
+        <target>Tem a certeza?</target>
+      </trans-unit>
+      <trans-unit id="confirm.cancel" datatype="html">
+        <source> Cancel </source>
+        <target>Cancelar</target>
+      </trans-unit>
+      <trans-unit id="confirm.yes" datatype="html">
+        <source>Yes, continue</source>
+        <target>Sim, continuar</target>
       </trans-unit>
       <trans-unit id="reason.clientEarly" datatype="html">
         <source>By the client, more than 48h before</source>

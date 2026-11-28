@@ -6,6 +6,7 @@ import { apiErrorMessage } from '../../../core/api/errors';
 import { ClientOverview } from '../../../core/api/types';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 type Group = 'registered' | 'pending';
 
@@ -22,6 +23,7 @@ const PAGE_SIZE = 4;
   templateUrl: './clients.page.html',
 })
 export class ClientsPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   readonly group = signal<Group>('registered');
@@ -80,10 +82,10 @@ export class ClientsPage {
     this.page.update((page) => Math.min(Math.max(page + step, 0), this.pageCount() - 1));
   }
 
-  remove(client: ClientOverview): void {
+  async remove(client: ClientOverview): Promise<void> {
     const name = `${client.name} ${client.last_name}`.trim();
     const question = $localize`:@@clients.delete.question:Delete ${name}:name:? This cannot be undone.`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.delete:Delete`, danger: true }))) {
       return;
     }
     this.error.set(null);

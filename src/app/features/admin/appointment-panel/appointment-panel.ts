@@ -22,6 +22,8 @@ export class AppointmentPanel {
   readonly confirmDeposit = output<void>();
   readonly cancel = output<void>();
   readonly edit = output<void>();
+  /** Fix an appointment already completed (service, price, duration…). */
+  readonly editCompleted = output<void>();
   readonly complete = output<void>();
   readonly noShow = output<void>();
 

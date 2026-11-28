@@ -444,6 +444,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/appointments/{appointment_id}/completed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit Completed Appointment
+         * @description Fix an appointment already completed: service, details, day and time, final price, how long it took or its notes. The client gets no email
+         */
+        put: operations["edit_completed_appointment_v1_admin_appointments__appointment_id__completed_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/appointments/{appointment_id}/refund": {
         parameters: {
             query?: never;
@@ -1284,6 +1304,10 @@ export interface components {
             notified_at: string | null;
             /** Days */
             days: components["schemas"]["AgendaDay"][];
+            /** Booked Clients */
+            booked_clients: number;
+            /** Booked Appointments */
+            booked_appointments: number;
         };
         /** AgendaSlotResult */
         AgendaSlotResult: {
@@ -1296,6 +1320,8 @@ export interface components {
             is_open: boolean;
             /** Is Booked */
             is_booked: boolean;
+            /** Is Overlapped */
+            is_overlapped: boolean;
         };
         /** AppointmentCompletion */
         AppointmentCompletion: {
@@ -1889,6 +1915,39 @@ export interface components {
             sent_to: string;
         };
         /**
+         * CompletedAppointmentDetails
+         * @description Fixing an appointment already done: what was really done, the price charged and the time it took.
+         */
+        CompletedAppointmentDetails: {
+            /**
+             * Scheduled At
+             * Format: date-time
+             */
+            scheduled_at: string;
+            service: components["schemas"]["Service"];
+            nail_size?: components["schemas"]["NailSize"] | null;
+            nail_art_level?: components["schemas"]["NailArtLevel"] | null;
+            /**
+             * Broken Nails
+             * @default 0
+             */
+            broken_nails: number;
+            /**
+             * Has Other Professional Nails
+             * @default false
+             */
+            has_other_professional_nails: boolean;
+            trade_item?: components["schemas"]["TradeItem"] | null;
+            /** Notes */
+            notes?: string | null;
+            /** Final Price */
+            final_price: number | string;
+            /** Duration Minutes */
+            duration_minutes: number;
+            /** Completion Notes */
+            completion_notes?: string | null;
+        };
+        /**
          * DaySlotsSet
          * @description The slots of one day. An empty list goes back to the default slots.
          */
@@ -2396,6 +2455,11 @@ export interface components {
             trade_item?: components["schemas"]["TradeItem"] | null;
             /** Duration Minutes */
             duration_minutes?: number | null;
+            /**
+             * Confirm Overlap
+             * @default false
+             */
+            confirm_overlap: boolean;
             /** User Id */
             user_id?: number | null;
             new_client?: components["schemas"]["NewClient"] | null;
@@ -2435,6 +2499,11 @@ export interface components {
             trade_item?: components["schemas"]["TradeItem"] | null;
             /** Duration Minutes */
             duration_minutes?: number | null;
+            /**
+             * Confirm Overlap
+             * @default false
+             */
+            confirm_overlap: boolean;
         };
         /** StudioCancellation */
         StudioCancellation: {
@@ -3199,7 +3268,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Time already booked, client already registered, or no policy */
+            /** @description Time already booked, client already registered, or no policy. Or (detail.code 'overlap') it overlaps other appointments: send confirm_overlap to book it anyway */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -3512,6 +3581,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BaseResponse_AdminPayments_"];
+                };
+            };
+        };
+    };
+    edit_completed_appointment_v1_admin_appointments__appointment_id__completed_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompletedAppointmentDetails"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_AdminAppointmentResult_"];
+                };
+            };
+            /** @description Appointment does not exist */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not completed, or the new time is taken by another appointment */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -4048,7 +4166,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Not active anymore, or the new time is already booked */
+            /** @description Not active anymore, or the new time is already booked. Or (detail.code 'overlap') it overlaps other appointments: send confirm_overlap to change it anyway */
             409: {
                 headers: {
                     [name: string]: unknown;

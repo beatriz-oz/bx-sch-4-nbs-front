@@ -13,6 +13,7 @@ import {
   Client,
   ClientOverview,
   ClientProfile,
+  CompletedAppointmentDetails,
   Expense,
   ExpenseSet,
   FinalPriceDetails,
@@ -88,6 +89,13 @@ export class AdminApiService {
   /** Changes an active appointment (any day and time). The client is emailed when the time changes. */
   change(id: number, data: StudioAppointmentDetails): Observable<AdminAppointment> {
     return this.http.put<ApiResponse<AdminAppointment>>(`${this.url}/${id}`, data).pipe(map((r) => r.detail));
+  }
+
+  /** Fixes an appointment already completed (service, details, price, duration…). No email. */
+  editCompleted(id: number, data: CompletedAppointmentDetails): Observable<AdminAppointment> {
+    return this.http
+      .put<ApiResponse<AdminAppointment>>(`${this.url}/${id}/completed`, data)
+      .pipe(map((r) => r.detail));
   }
 
   searchClients(search: string): Observable<Client[]> {

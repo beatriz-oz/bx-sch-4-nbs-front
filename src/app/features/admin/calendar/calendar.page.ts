@@ -18,6 +18,7 @@ import { AppointmentPanel } from '../appointment-panel/appointment-panel';
 import { BookingDrawer } from '../booking-drawer/booking-drawer';
 import { CancelDialog } from '../cancel-dialog/cancel-dialog';
 import { CompleteDialog } from '../complete-dialog/complete-dialog';
+import { CompletedEditDialog } from '../completed-edit-dialog/completed-edit-dialog';
 import {
   DAY_END_HOUR,
   DAY_START_HOUR,
@@ -26,6 +27,7 @@ import {
   minutesAtOffset,
   offsetOfMinutes,
 } from './calendar-layout';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 type View = 'day' | 'week' | 'month';
 
@@ -43,10 +45,11 @@ const TONES = {
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [StudioDatePipe, AppointmentPanel, BookingDrawer, CancelDialog, CompleteDialog],
+  imports: [StudioDatePipe, AppointmentPanel, BookingDrawer, CancelDialog, CompleteDialog, CompletedEditDialog],
   templateUrl: './calendar.page.html',
 })
 export class CalendarPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   protected readonly serviceLabels = SERVICE_LABELS;
@@ -72,6 +75,7 @@ export class CalendarPage {
   readonly selected = signal<AdminAppointment | null>(null);
   readonly toCancel = signal<AdminAppointment | null>(null);
   readonly toComplete = signal<AdminAppointment | null>(null);
+  readonly toEditCompleted = signal<AdminAppointment | null>(null);
   readonly toEdit = signal<AdminAppointment | null>(null);
   protected readonly tones = TONES;
   readonly newBooking = signal<{ day: string; time: string } | null>(null);
@@ -163,7 +167,24 @@ export class CalendarPage {
     this.setView('day');
   }
 
+  /** Clients and appointments booked in the month of the selected day (from the month's agenda). */
+  readonly monthBookings = signal<{ clients: number; appointments: number; label: string } | null>(null);
+
+  private loadMonthBookings(): void {
+    const [year, month] = this.selectedDay().split('-').map(Number);
+    this.api.agenda(year, month).subscribe({
+      next: (agenda) =>
+        this.monthBookings.set({
+          clients: agenda.booked_clients,
+          appointments: agenda.booked_appointments,
+          label: $localize`:@@month.bookedHint:Done or not, future included. Cancellations and no-shows do not count.`,
+        }),
+      error: () => this.monthBookings.set(null),
+    });
+  }
+
   load(): void {
+    this.loadMonthBookings();
     const [first, last] = this.range();
     this.loading.set(true);
     this.error.set(null);
@@ -193,8 +214,10 @@ export class CalendarPage {
   }
 
   /** After a change, show the day it is on now (it may have moved to another week). */
+  /** After the drawer or the fix of a completed one: the day may have changed, so it goes there. */
   changed(appointment: AdminAppointment): void {
     this.toEdit.set(null);
+    this.toEditCompleted.set(null);
     this.selected.set(appointment);
     this.selectedDay.set(studioDay(appointment.scheduled_at));
     this.load();
@@ -225,16 +248,16 @@ export class CalendarPage {
 
   // --- actions (from the side panel) ---
 
-  confirmDeposit(appointment: AdminAppointment): void {
+  async confirmDeposit(appointment: AdminAppointment): Promise<void> {
     const question = $localize`:@@dashboard.confirmDeposit.question:Confirm that the deposit was paid? The client will get an email.`;
-    if (confirm(question)) {
+    if (await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.depositPaid:Yes, it was paid` })) {
       this.run(this.api.confirmDeposit(appointment.id));
     }
   }
 
-  markNoShow(appointment: AdminAppointment): void {
+  async markNoShow(appointment: AdminAppointment): Promise<void> {
     const question = $localize`:@@dashboard.noShow.question:Mark this appointment as a no-show? This cannot be undone.`;
-    if (confirm(question)) {
+    if (await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.noShow:Mark as no-show`, danger: true })) {
       this.run(this.api.noShow(appointment.id));
     }
   }

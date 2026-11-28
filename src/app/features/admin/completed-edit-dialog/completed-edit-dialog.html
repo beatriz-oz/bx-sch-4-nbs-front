@@ -1,0 +1,127 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" (click)="closed.emit()">
+  <section role="dialog" aria-modal="true" aria-labelledby="completed-edit-title"
+    class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg" (click)="$event.stopPropagation()">
+    <h3 id="completed-edit-title" i18n="@@completedEdit.title" class="text-lg font-semibold text-brand-700">Edit completed appointment</h3>
+    <p class="mt-1 text-sm text-gray-600">{{ appointment().client.name }} {{ appointment().client.last_name }}</p>
+    <p i18n="@@completedEdit.hint" class="mt-1 text-xs text-gray-500">To fix what was recorded. The client gets no email.</p>
+
+    <!-- When -->
+    <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+      <label>
+        <span i18n="@@completedEdit.day" class="mb-1 block font-medium">Day</span>
+        <input type="date" [ngModel]="day()" (ngModelChange)="day.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+      </label>
+      <label>
+        <span i18n="@@completedEdit.time" class="mb-1 block font-medium">Time</span>
+        <input type="time" [ngModel]="time()" (ngModelChange)="time.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+      </label>
+    </div>
+
+    <!-- What was done -->
+    <label class="mt-4 block text-sm">
+      <span i18n="@@completedEdit.service" class="mb-1 block font-medium">Service</span>
+      <select [ngModel]="service()" (ngModelChange)="service.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+        @for (option of services; track option) {
+          <option [ngValue]="option">{{ serviceLabels[option] }}</option>
+        }
+      </select>
+    </label>
+
+    @if (isTrading()) {
+      <label class="mt-3 block text-sm">
+        <span i18n="@@completedEdit.tradeItemLabel" class="mb-1 block font-medium">What was traded</span>
+        <select [ngModel]="tradeItem()" (ngModelChange)="tradeItem.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+          <option [ngValue]="null" disabled>--</option>
+          @for (item of tradeItems; track item) {
+            <option [ngValue]="item">{{ tradeItemLabels[item] }}</option>
+          }
+        </select>
+      </label>
+    }
+
+    @if (showSizeAndArt()) {
+      <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+        <label>
+          <span i18n="@@completedEdit.size" class="mb-1 block font-medium">Nail size</span>
+          <select [ngModel]="nailSize()" (ngModelChange)="nailSize.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+            <option [ngValue]="null">--</option>
+            @for (size of sizes; track size) {
+              <option [ngValue]="size">{{ size }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span i18n="@@complete.nailArt" class="mb-1 block font-medium">Nail art</span>
+          <select [ngModel]="nailArtLevel()" (ngModelChange)="nailArtLevel.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+            <option [ngValue]="null">--</option>
+            @for (level of artLevels; track level) {
+              <option [ngValue]="level">{{ level }}</option>
+            }
+          </select>
+        </label>
+      </div>
+    }
+
+    @if (hasDetails()) {
+      <div class="mt-3 grid grid-cols-2 items-end gap-3 text-sm">
+        <label>
+          <span i18n="@@complete.brokenNails" class="mb-1 block font-medium">Broken nails</span>
+          <input type="number" min="0" max="10" [ngModel]="brokenNails()" (ngModelChange)="brokenNails.set($event ?? 0)"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+        </label>
+        <label class="flex items-center gap-2 pb-2">
+          <input type="checkbox" [ngModel]="otherProfessional()" (ngModelChange)="otherProfessional.set($event)" class="h-4 w-4 accent-brand-600" />
+          <span i18n="@@completedEdit.otherProfessional">Nails from another professional</span>
+        </label>
+      </div>
+    }
+
+    <label class="mt-3 block text-sm">
+      <span class="mb-1 block font-medium">
+        @if (needsNotes()) {
+          <ng-container i18n="@@completedEdit.notesRequired">Description of the service</ng-container>
+        } @else {
+          <ng-container i18n="@@completedEdit.notes">Booking notes (optional)</ng-container>
+        }
+      </span>
+      <textarea rows="2" maxlength="1000" [ngModel]="notes()" (ngModelChange)="notes.set($event)"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
+    </label>
+
+    <!-- Price and time -->
+    @if (isTrading()) {
+      <p i18n="@@complete.tradeNoPrice" class="mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">A trade has no price.</p>
+    } @else {
+      <label class="mt-4 block text-sm">
+        <span i18n="@@complete.finalPrice" class="mb-1 block font-medium">Final price (€)</span>
+        <input inputmode="decimal" [ngModel]="finalPrice()" (ngModelChange)="finalPrice.set($event)"
+          class="w-full rounded-lg border border-gray-300 px-3 py-2 text-lg font-semibold" />
+        <span class="mt-1 block text-xs text-gray-500">
+          <ng-container i18n="@@complete.estimated">Estimated when booked: {{ appointment().estimated_price }} €</ng-container>
+        </span>
+      </label>
+    }
+
+    <div class="mt-4 text-sm">
+      <span i18n="@@complete.duration" class="mb-1 block font-medium">How long it took</span>
+      <app-duration-input [minutes]="duration()" (minutesChange)="duration.set($event)" />
+    </div>
+
+    <label class="mt-4 block text-sm">
+      <span i18n="@@panel.completionNotes" class="mb-1 block font-medium">Notes from the appointment</span>
+      <textarea rows="2" maxlength="2000" [ngModel]="completionNotes()" (ngModelChange)="completionNotes.set($event)"
+        class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
+    </label>
+
+    @if (error(); as message) {
+      <p role="alert" class="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{{ message }}</p>
+    }
+
+    <div class="mt-6 flex justify-end gap-2">
+      <button type="button" (click)="closed.emit()" i18n="@@dialog.back"
+        class="rounded-lg border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50">Back</button>
+      <button type="button" (click)="save()" [disabled]="busy()" i18n="@@booking.saveChanges"
+        class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60">Save changes</button>
+    </div>
+  </section>
+</div>

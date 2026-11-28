@@ -7,6 +7,7 @@ import { AdminAppointment, AdminPayments } from '../../../core/api/types';
 import { CANCELLATION_LABELS, SERVICE_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 type Tab = 'deposits' | 'refunds' | 'cancellations';
 
@@ -17,6 +18,7 @@ type Tab = 'deposits' | 'refunds' | 'cancellations';
   templateUrl: './payments.page.html',
 })
 export class PaymentsPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   protected readonly serviceLabels = SERVICE_LABELS;
@@ -38,16 +40,16 @@ export class PaymentsPage {
     });
   }
 
-  confirmDeposit(appointment: AdminAppointment): void {
+  async confirmDeposit(appointment: AdminAppointment): Promise<void> {
     const question = $localize`:@@dashboard.confirmDeposit.question:Confirm that the deposit was paid? The client will get an email.`;
-    if (confirm(question)) {
+    if (await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.depositPaid:Yes, it was paid` })) {
       this.run(appointment, this.api.confirmDeposit(appointment.id));
     }
   }
 
-  markRefunded(appointment: AdminAppointment): void {
+  async markRefunded(appointment: AdminAppointment): Promise<void> {
     const question = $localize`:@@payments.refund.question:Confirm that you gave the deposit back to ${appointment.client.name}:name:?`;
-    if (confirm(question)) {
+    if (await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.refunded:Yes, I gave it back` })) {
       this.run(appointment, this.api.markRefunded(appointment.id));
     }
   }

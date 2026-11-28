@@ -7,6 +7,7 @@ import { studioToday } from '../../../core/dates';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
 import { DayEditor } from './day-editor';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 /**
  * Which days and slots clients can book, month by month, and the button
@@ -18,6 +19,7 @@ import { DayEditor } from './day-editor';
   templateUrl: './opening-hours.page.html',
 })
 export class OpeningHoursPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   protected readonly today = studioToday();
@@ -88,12 +90,12 @@ export class OpeningHoursPage {
   }
 
   /** The "agenda is open" email to the regular clients who want it. */
-  notify(): void {
+  async notify(): Promise<void> {
     const again = !!this.agenda()?.notified_at;
     const question = again
       ? $localize`:@@hours.notify.again:The regular clients were already told about this month. Send the email again?`
       : $localize`:@@hours.notify.question:Email the regular clients that this month is open?`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.send:Send email` }))) {
       return;
     }
     this.notifying.set(true);
@@ -111,9 +113,9 @@ export class OpeningHoursPage {
     });
   }
 
-  publish(): void {
+  async publish(): Promise<void> {
     const question = $localize`:@@hours.publish.question:Publish this month? Clients will be able to book it. The email to the regular clients is a separate button, for when you choose.`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.publish:Publish` }))) {
       return;
     }
     this.publishing.set(true);

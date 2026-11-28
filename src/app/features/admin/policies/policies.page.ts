@@ -6,6 +6,7 @@ import { apiErrorMessage } from '../../../core/api/errors';
 import { Policy } from '../../../core/api/types';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
+import { ConfirmService } from '../../../shared/confirm-dialog';
 
 /**
  * The booking policies. Versions are never edited: a change is a new version,
@@ -17,6 +18,7 @@ import { AdminApiService } from '../admin-api.service';
   templateUrl: './policies.page.html',
 })
 export class PoliciesPage {
+  private readonly confirmDialog = inject(ConfirmService);
   private readonly api = inject(AdminApiService);
 
   readonly current = signal<Policy | null>(null);
@@ -59,9 +61,9 @@ export class PoliciesPage {
     this.editing.set(true);
   }
 
-  publish(): void {
+  async publish(): Promise<void> {
     const question = $localize`:@@policies.publish.question:Publish this version? From now on, clients must accept it to book. Existing appointments keep the version they accepted.`;
-    if (!confirm(question)) {
+    if (!(await this.confirmDialog.ask({ message: question, confirmLabel: $localize`:@@confirm.publish:Publish` }))) {
       return;
     }
     this.publishing.set(true);
