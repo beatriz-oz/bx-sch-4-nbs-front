@@ -24,6 +24,9 @@ export class App {
    */
   protected readonly isPortuguese = inject(LOCALE_ID).startsWith('pt');
 
+  /** For the © in the footer. */
+  protected readonly year = new Date().getFullYear();
+
   /**
    * Pages marked with data.texture in the routes (login, first appointment, create password, prices, policies):
    * the texture fills the page background and the header stays plain white...

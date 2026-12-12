@@ -120,6 +120,17 @@ export class AuthService {
     );
   }
 
+  /**
+   * Deletes the client's own account (GDPR right to erasure) and logs out here.
+   * The API refuses (409) while an appointment is coming up.
+   */
+  deleteAccount(): Observable<void> {
+    return this.http.delete<ApiResponse<string>>(`${this.api}/auth/me`).pipe(
+      tap(() => this.logout()),
+      map(() => undefined),
+    );
+  }
+
   // --- passwords (clients and the studio alike) ---
 
   /**

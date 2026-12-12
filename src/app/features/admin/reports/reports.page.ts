@@ -25,14 +25,18 @@ export class ReportsPage {
   protected readonly tradeItemLabels = TRADE_ITEM_LABELS;
   protected readonly formatDuration = formatDuration;
   protected readonly currentYear = Number(studioToday().slice(0, 4));
-  private readonly currentMonthNumber = Number(studioToday().slice(5, 7));
 
+  // The two selectors: the page opens on this month, and every card follows what is chosen.
   readonly year = signal(this.currentYear);
   readonly month = signal(Number(studioToday().slice(5, 7)));
+  /** From the first year with data (the API starts in 2026) to next year, to look at what is booked ahead. */
+  readonly years = Array.from({ length: this.currentYear + 2 - 2026 }, (_, index) => 2026 + index);
   readonly report = signal<YearReport | null>(null);
-  /** This month's numbers, for the agenda card: kept while other years are looked at. */
-  readonly currentMonth = signal<YearReport['months'][number] | null>(null);
   readonly error = signal<string | null>(null);
+
+  /** The chart shown in the carousel: 0 income, 1 hours, 2 clients. */
+  readonly chart = signal(0);
+  readonly chartCount = 3;
 
   // --- export to a spreadsheet ---
   readonly exportOpen = signal(false);
@@ -60,6 +64,8 @@ export class ReportsPage {
   readonly selected = computed(() => this.report()?.months[this.month() - 1] ?? null);
   readonly revenues = computed(() => (this.report()?.months ?? []).map((m) => Number(m.total_revenue)));
   readonly hours = computed(() => (this.report()?.months ?? []).map((m) => m.worked_minutes / 60));
+  /** Clients served each month (completed paid appointments, a client who came twice counts once). */
+  readonly clients = computed(() => (this.report()?.months ?? []).map((m) => m.clients));
 
   // Per hour, clients, days and the averages all come computed from the API (the year's totals too):
   // a client who came in two months is still one client in the year, so the months cannot just be added up here.
@@ -68,6 +74,13 @@ export class ReportsPage {
   readonly euros = (value: number): string =>
     new Intl.NumberFormat(this.locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(value);
   readonly hoursLabel = (value: number): string => `${Math.round(value * 10) / 10}h`;
+  /** Whole clients only: a "0.5" line of the axis stays without a label (rounding it would write "1" twice). */
+  readonly clientsLabel = (value: number): string => (Number.isInteger(value) ? String(value) : '');
+
+  /** Next or previous chart; it goes round (after the last comes the first). */
+  moveChart(direction: -1 | 1): void {
+    this.chart.update((index) => (index + direction + this.chartCount) % this.chartCount);
+  }
 
   constructor() {
     this.load();
@@ -119,21 +132,16 @@ export class ReportsPage {
     setTimeout(() => document.getElementById('month-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
   }
 
-  moveYear(direction: -1 | 1): void {
-    this.year.update((year) => year + direction);
-    this.month.set(direction > 0 ? 1 : 12);
+  /** Another year: the same month stays chosen (December 2026 → December 2027). */
+  setYear(year: number): void {
+    this.year.set(year);
     this.load();
   }
 
   load(): void {
     this.error.set(null);
     this.api.yearReport(this.year()).subscribe({
-      next: (report) => {
-        this.report.set(report);
-        if (this.year() === this.currentYear) {
-          this.currentMonth.set(report.months[this.currentMonthNumber - 1] ?? null);
-        }
-      },
+      next: (report) => this.report.set(report),
       error: (error: unknown) => this.error.set(apiErrorMessage(error)),
     });
   }

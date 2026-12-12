@@ -16,12 +16,20 @@
         </svg>
         <span i18n="@@export.open">Export appointments</span>
       </button>
-      <div class="flex items-center">
-      <button type="button" (click)="moveYear(-1)" aria-label="Previous year" i18n-aria-label="@@reports.previousYear"
-        class="rounded-full px-3 py-1 text-xl hover:bg-gray-100">‹</button>
-      <span class="w-16 text-center text-lg font-semibold">{{ year() }}</span>
-      <button type="button" (click)="moveYear(1)" aria-label="Next year" i18n-aria-label="@@reports.nextYear"
-        class="rounded-full px-3 py-1 text-xl hover:bg-gray-100">›</button>
+      <!-- The month and the year looked at: every card below follows them -->
+      <div class="flex items-center gap-2">
+        <select [value]="month()" (change)="month.set(+$any($event.target).value)" aria-label="Month" i18n-aria-label="@@reports.month"
+          class="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium capitalize">
+          @for (name of monthNames; track $index) {
+            <option [value]="$index + 1" [selected]="$index + 1 === month()">{{ name }}</option>
+          }
+        </select>
+        <select [value]="year()" (change)="setYear(+$any($event.target).value)" aria-label="Year" i18n-aria-label="@@reports.year"
+          class="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium">
+          @for (option of years; track option) {
+            <option [value]="option" [selected]="option === year()">{{ option }}</option>
+          }
+        </select>
       </div>
     </div>
   </div>
@@ -69,60 +77,83 @@
   }
 
   @if (report(); as data) {
-    @if (currentMonth(); as month) {
-      <!-- This month's agenda (always the current month, whatever is chosen below), done or not:
-           who is booked and the deposits already in hand -->
+    @if (selected(); as month) {
+      <!-- The chosen month's agenda, done or not: who is booked, who still has an appointment
+           to complete and the deposits paid for those -->
       <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-100/40 p-5">
-        <p i18n="@@reports.agenda.titleOf" class="text-sm font-semibold text-brand-700">Agenda of {{ monthTitle(month.month) }} {{ currentYear }}</p>
-        <div class="mt-2 grid grid-cols-1 gap-4 text-center sm:grid-cols-4">
+        <p i18n="@@reports.agenda.titleOf" class="text-sm font-semibold text-brand-700">Agenda of {{ monthTitle(month.month) }} {{ year() }}</p>
+        <div class="mt-2 grid grid-cols-2 gap-4 text-center sm:grid-cols-5">
           <div>
-            <p i18n="@@reports.agenda.clients" class="text-sm text-gray-600">Clients booked</p>
+            <p i18n="@@reports.agenda.clients" class="flex min-h-10 items-end justify-center text-sm leading-tight text-gray-600">Clients booked</p>
             <p class="text-2xl font-semibold tabular-nums">{{ month.booked_clients }}</p>
             <p class="text-xs text-gray-500">
               <ng-container i18n="@@reports.agenda.appointments">{month.booked_appointments, plural, =0 {no appointments} =1 {1 appointment, done or not} other {{{ month.booked_appointments }} appointments, done or not}}</ng-container>
             </p>
           </div>
           <div>
-            <p i18n="@@reports.agenda.deposits" class="text-sm text-gray-600">Deposits received</p>
-            <p class="text-2xl font-semibold tabular-nums">{{ month.deposits_received_amount | currency: 'EUR' }}</p>
+            <p i18n="@@reports.agenda.toComplete" class="flex min-h-10 items-end justify-center text-sm leading-tight text-gray-600">Clients to complete</p>
+            <p class="text-2xl font-semibold tabular-nums">{{ month.clients_to_complete }}</p>
+            <p i18n="@@reports.agenda.toCompleteHint" class="text-xs text-gray-500">With an appointment not completed yet</p>
+          </div>
+          <div>
+            <p i18n="@@reports.agenda.deposits" class="flex min-h-10 items-end justify-center text-sm leading-tight text-gray-600">Deposits received</p>
+            <p class="text-2xl font-semibold tabular-nums">{{ month.deposits_received }}</p>
             <p class="text-xs text-gray-500">
-              <ng-container i18n="@@reports.agenda.depositsCount">{month.deposits_received, plural, =0 {no deposits yet} =1 {1 deposit paid} other {{{ month.deposits_received }} deposits paid}}</ng-container>
+              {{ month.deposits_received_amount | currency: 'EUR' }} · <ng-container i18n="@@reports.agenda.depositsPending">of appointments still to complete</ng-container>
             </p>
           </div>
           <div>
-            <p i18n="@@reports.agenda.total" class="text-sm text-gray-600">Total of the appointments</p>
+            <p i18n="@@reports.agenda.total" class="flex min-h-10 items-end justify-center text-sm leading-tight text-gray-600">Total of the appointments</p>
             <p class="text-2xl font-semibold tabular-nums">{{ month.booked_value | currency: 'EUR' }}</p>
             <p i18n="@@reports.agenda.estimated" class="text-xs text-gray-500">Estimated earnings</p>
           </div>
           <!-- What really came in so far: the completed ones and the kept deposits (the month's Income in the table) -->
           <div>
-            <p i18n="@@reports.agenda.received" class="text-sm text-gray-600">Received so far</p>
+            <p i18n="@@reports.agenda.received" class="flex min-h-10 items-end justify-center text-sm leading-tight text-gray-600">Received so far</p>
             <p class="text-2xl font-semibold tabular-nums">{{ month.total_revenue | currency: 'EUR' }}</p>
             <p i18n="@@reports.agenda.real" class="text-xs text-gray-500">Real earnings</p>
           </div>
         </div>
         <p i18n="@@reports.agenda.hint" class="mt-5 text-center text-xs text-gray-500">
-          Cancellations and no-shows do not count as booked. Deposits given back, or still to give back, do not count.
+          Cancellations and no-shows do not count as booked. Deposits count only for the appointments still to complete, and not when given back.
         </p>
       </section>
     }
 
-    <!-- Two charts: income and hours never share an axis -->
-    <div class="mt-6 grid gap-6 lg:grid-cols-2">
-      <section class="rounded-2xl border border-gray-200 bg-white p-5">
-        <h3 i18n="@@reports.chart.income" class="mb-4 font-semibold">Income per month</h3>
-        <app-month-bars [values]="revenues()" [monthLabels]="monthLabels" [format]="euros" [selected]="month()" (select)="showMonth($event)" />
-      </section>
-      <section class="rounded-2xl border border-gray-200 bg-white p-5">
-        <h3 i18n="@@reports.chart.hours" class="mb-4 font-semibold">Hours worked per month</h3>
-        <app-month-bars [values]="hours()" [monthLabels]="monthLabels" [format]="hoursLabel" [selected]="month()" (select)="showMonth($event)" />
-      </section>
-    </div>
+    <!-- Carousel: one chart at a time (each measure has its own axis), with arrows and dots -->
+    <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-5" aria-roledescription="carousel" aria-label="Charts" i18n-aria-label="@@reports.charts">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <h3 class="font-semibold" aria-live="polite">
+          @switch (chart()) {
+            @case (0) { <ng-container i18n="@@reports.chart.income">Income per month</ng-container> }
+            @case (1) { <ng-container i18n="@@reports.chart.hours">Hours worked per month</ng-container> }
+            @case (2) { <ng-container i18n="@@reports.chart.clients">Clients per month</ng-container> }
+          }
+        </h3>
+        <div class="flex items-center gap-1">
+          <button type="button" (click)="moveChart(-1)" aria-label="Previous chart" i18n-aria-label="@@reports.previousChart"
+            class="rounded-full px-3 py-1 text-xl leading-none hover:bg-gray-100">‹</button>
+          <button type="button" (click)="moveChart(1)" aria-label="Next chart" i18n-aria-label="@@reports.nextChart"
+            class="rounded-full px-3 py-1 text-xl leading-none hover:bg-gray-100">›</button>
+        </div>
+      </div>
+      @switch (chart()) {
+        @case (0) { <app-month-bars [values]="revenues()" [monthLabels]="monthLabels" [format]="euros" [selected]="month()" (select)="showMonth($event)" /> }
+        @case (1) { <app-month-bars [values]="hours()" [monthLabels]="monthLabels" [format]="hoursLabel" [selected]="month()" (select)="showMonth($event)" /> }
+        @case (2) { <app-month-bars [values]="clients()" [monthLabels]="monthLabels" [format]="clientsLabel" [selected]="month()" (select)="showMonth($event)" /> }
+      }
+      <div class="mt-4 flex justify-center gap-2">
+        @for (dot of [0, 1, 2]; track dot) {
+          <button type="button" (click)="chart.set(dot)" [attr.aria-label]="dot + 1" [attr.aria-current]="dot === chart()"
+            class="h-2 rounded-full transition-all" [class]="dot === chart() ? 'w-6 bg-gray-900' : 'w-2 bg-gray-300 hover:bg-gray-400'"></button>
+        }
+      </div>
+    </section>
 
     <!-- The whole year at a glance -->
     <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
       <h3 class="font-semibold"><ng-container i18n="@@reports.yearTitle">The year</ng-container> {{ year() }}</h3>
-      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         <div>
           <p i18n="@@reports.perHour" class="text-sm text-gray-500">Per hour worked</p>
           <p class="text-xl font-semibold tabular-nums">{{ data.totals.revenue_per_hour === null ? '—' : (data.totals.revenue_per_hour | currency: 'EUR') }}</p>
@@ -145,11 +176,10 @@
         <div>
           <p i18n="@@reports.costPerClient" class="text-sm text-gray-500">Cost per client</p>
           <p class="text-xl font-semibold tabular-nums">{{ data.totals.cost_per_client === null ? '—' : (data.totals.cost_per_client | currency: 'EUR') }}</p>
-          @if (data.totals.profit_per_client !== null) {
-            <p class="text-xs font-medium" [class.text-red-700]="data.totals.profit_per_client.startsWith('-')">
-              <ng-container i18n="@@reports.profitPerClient">Profit per client</ng-container>: {{ data.totals.profit_per_client | currency: 'EUR' }}
-            </p>
-          }
+        </div>
+        <div>
+          <p i18n="@@reports.profitPerClient" class="text-sm text-gray-500">Profit per client</p>
+          <p class="text-xl font-semibold tabular-nums" [class.text-red-700]="data.totals.profit_per_client?.startsWith('-')">{{ data.totals.profit_per_client === null ? '—' : (data.totals.profit_per_client | currency: 'EUR') }}</p>
         </div>
       </div>
     </section>
@@ -194,7 +224,7 @@
 
         <!-- Clients, days and the averages -->
         <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div class="sm:col-start-2">
+          <div>
             <p i18n="@@reports.daysWorked" class="text-sm text-gray-500">Days worked</p>
             <p class="text-2xl font-semibold tabular-nums">{{ month.days_worked }}</p>
             @if (month.average_per_day !== null) {
@@ -209,11 +239,11 @@
             <p i18n="@@reports.costPerClient" class="text-sm text-gray-500">Cost per client</p>
             <p class="text-2xl font-semibold tabular-nums">{{ month.cost_per_client === null ? '—' : (month.cost_per_client | currency: 'EUR') }}</p>
             <p i18n="@@reports.costPerClientHint" class="text-xs text-gray-500">Expenses ÷ clients</p>
-            @if (month.profit_per_client !== null) {
-              <p class="text-xs font-medium" [class.text-red-700]="month.profit_per_client.startsWith('-')">
-                <ng-container i18n="@@reports.profitPerClient">Profit per client</ng-container>: {{ month.profit_per_client | currency: 'EUR' }}
-              </p>
-            }
+          </div>
+          <div>
+            <p i18n="@@reports.profitPerClient" class="text-sm text-gray-500">Profit per client</p>
+            <p class="text-2xl font-semibold tabular-nums" [class.text-red-700]="month.profit_per_client?.startsWith('-')">{{ month.profit_per_client === null ? '—' : (month.profit_per_client | currency: 'EUR') }}</p>
+            <p i18n="@@reports.profitPerClientHint" class="text-xs text-gray-500">Average − cost</p>
           </div>
         </div>
 

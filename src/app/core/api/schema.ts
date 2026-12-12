@@ -293,7 +293,7 @@ export interface paths {
         };
         /**
          * Export Appointments
-         * @description Every appointment of a period (Lisbon dates) as an Excel file, to open in Google Sheets: prices, deposit, what was received and a total. Up to 2 years at a time
+         * @description Every appointment of a period (Lisbon dates) as an Excel file, to open in Google Sheets: prices, deposit, what was received and a total. Up to 2 years at a time. With by_month, each month of the period comes in its own sheet
          */
         get: operations["export_appointments_v1_admin_appointments_export_get"];
         put?: never;
@@ -2103,6 +2103,8 @@ export interface components {
             profit_per_client: string | null;
             /** Booked Clients */
             booked_clients: number;
+            /** Clients To Complete */
+            clients_to_complete: number;
             /** Booked Appointments */
             booked_appointments: number;
             /** Deposits Received */
@@ -2604,6 +2606,8 @@ export interface components {
             profit_per_client: string | null;
             /** Booked Clients */
             booked_clients: number;
+            /** Clients To Complete */
+            clients_to_complete: number;
             /** Booked Appointments */
             booked_appointments: number;
             /** Deposits Received */
@@ -3292,6 +3296,7 @@ export interface operations {
                 start_date: string;
                 end_date: string;
                 language?: "pt" | "en";
+                by_month?: boolean;
             };
             header?: never;
             path?: never;

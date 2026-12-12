@@ -27,6 +27,11 @@
         class="w-full rounded-full bg-primary px-4 py-3 font-medium text-white hover:bg-primary-hover disabled:opacity-60">
         Send me the code
       </button>
+      <!-- Information at the moment the data is collected (GDPR art. 13) -->
+      <p class="text-center text-xs text-gray-500">
+        <ng-container i18n="@@privacy.notice">Your details are used only to manage your account and appointments.</ng-container>
+        <a routerLink="/privacy" i18n="@@privacy.notice.link" class="ml-1 font-medium text-gray-900 underline">Privacy policy</a>
+      </p>
     </form>
   } @else {
     <h2 i18n="@@code.title" class="text-2xl font-semibold">Check your email</h2>

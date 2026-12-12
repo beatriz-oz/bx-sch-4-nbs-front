@@ -104,6 +104,25 @@
     <router-outlet />
   </main>
 
+  <!-- The legal links, on every page but the studio's admin (where the side menu takes the space).
+       The Complaints Book link is mandatory in Portugal for anyone serving consumers. -->
+  @if (!auth.isAdmin()) {
+    <footer class="border-t border-gray-200 bg-white px-4 py-5 text-xs text-gray-500">
+      <nav aria-label="Legal" i18n-aria-label="@@footer.legal" class="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <a routerLink="/privacy" i18n="@@footer.privacy" class="hover:text-gray-900 hover:underline">Privacy</a>
+        <a routerLink="/cookies" i18n="@@footer.cookies" class="hover:text-gray-900 hover:underline">Cookies</a>
+        <a routerLink="/terms" i18n="@@footer.terms" class="hover:text-gray-900 hover:underline">Terms</a>
+        <a routerLink="/policies" i18n="@@footer.policies" class="hover:text-gray-900 hover:underline">Booking policies</a>
+        <a routerLink="/licenses" i18n="@@footer.licenses" class="hover:text-gray-900 hover:underline">Licenses</a>
+        <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" class="hover:text-gray-900 hover:underline">
+          <ng-container i18n="@@footer.complaints">Complaints Book</ng-container>
+          <span i18n="@@footer.newTab" class="sr-only">(opens in a new tab)</span>
+        </a>
+      </nav>
+      <p class="mt-3 text-center">© {{ year }} Nails by Scooby · <ng-container i18n="@@footer.rights">All rights reserved.</ng-container></p>
+    </footer>
+  }
+
   <!-- First visit: Português or English (remembered, never asked again) -->
   <app-language-chooser />
 

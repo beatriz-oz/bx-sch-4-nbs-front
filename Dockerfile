@@ -13,3 +13,7 @@ RUN npx ng build
 # 2. Serve: only the built files.
 FROM caddy:2-alpine
 COPY --from=build /app/dist/bx-sch-4-nbs-front/browser /srv
+# The open-source licenses of what reaches the browser (written by "ng build"), next to each language:
+# the Licenses page links to "licenses.txt".
+COPY --from=build /app/dist/bx-sch-4-nbs-front/3rdpartylicenses.txt /srv/pt-PT/licenses.txt
+COPY --from=build /app/dist/bx-sch-4-nbs-front/3rdpartylicenses.txt /srv/en/licenses.txt

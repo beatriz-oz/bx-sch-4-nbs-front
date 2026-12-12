@@ -42,6 +42,42 @@
         <source>Profile</source>
         <target>Perfil</target>
       </trans-unit>
+      <trans-unit id="footer.legal" datatype="html">
+        <source>Legal</source>
+        <target>Informação legal</target>
+      </trans-unit>
+      <trans-unit id="footer.privacy" datatype="html">
+        <source>Privacy</source>
+        <target>Privacidade</target>
+      </trans-unit>
+      <trans-unit id="footer.cookies" datatype="html">
+        <source>Cookies</source>
+        <target>Cookies</target>
+      </trans-unit>
+      <trans-unit id="footer.terms" datatype="html">
+        <source>Terms</source>
+        <target>Termos</target>
+      </trans-unit>
+      <trans-unit id="footer.policies" datatype="html">
+        <source>Booking policies</source>
+        <target>Políticas de marcação</target>
+      </trans-unit>
+      <trans-unit id="footer.licenses" datatype="html">
+        <source>Licenses</source>
+        <target>Licenças</target>
+      </trans-unit>
+      <trans-unit id="footer.complaints" datatype="html">
+        <source>Complaints Book</source>
+        <target>Livro de Reclamações</target>
+      </trans-unit>
+      <trans-unit id="footer.newTab" datatype="html">
+        <source>(opens in a new tab)</source>
+        <target>(abre num novo separador)</target>
+      </trans-unit>
+      <trans-unit id="footer.rights" datatype="html">
+        <source>All rights reserved.</source>
+        <target>Todos os direitos reservados.</target>
+      </trans-unit>
       <trans-unit id="title.login" datatype="html">
         <source>Log in · Nails by Scooby</source>
         <target>Entrar · Nails by Scooby</target>
@@ -77,6 +113,22 @@
       <trans-unit id="title.clientPolicies" datatype="html">
         <source>Booking policies · Nails by Scooby</source>
         <target>Políticas de marcação · Nails by Scooby</target>
+      </trans-unit>
+      <trans-unit id="title.privacy" datatype="html">
+        <source>Privacy policy · Nails by Scooby</source>
+        <target>Política de privacidade · Nails by Scooby</target>
+      </trans-unit>
+      <trans-unit id="title.cookies" datatype="html">
+        <source>Cookie policy · Nails by Scooby</source>
+        <target>Política de cookies · Nails by Scooby</target>
+      </trans-unit>
+      <trans-unit id="title.terms" datatype="html">
+        <source>Terms of use · Nails by Scooby</source>
+        <target>Termos de utilização · Nails by Scooby</target>
+      </trans-unit>
+      <trans-unit id="title.licenses" datatype="html">
+        <source>Licenses · Nails by Scooby</source>
+        <target>Licenças · Nails by Scooby</target>
       </trans-unit>
       <trans-unit id="title.attendance" datatype="html">
         <source>Confirm attendance · Nails by Scooby</source>
@@ -687,8 +739,8 @@
         <target>Cancelar</target>
       </trans-unit>
       <trans-unit id="clientNotes.empty" datatype="html">
-        <source>No notes yet. E.g. sensitive skin, favourite shape, allergies.</source>
-        <target>Ainda sem notas. Ex.: pele sensível, formato preferido, alergias.</target>
+        <source>No notes yet. E.g. favourite shape, colours she likes. Health details (e.g. allergies) only if she agrees.</source>
+        <target>Ainda sem notas. Ex.: formato preferido, cores de que gosta. Dados de saúde (ex.: alergias) só se ela concordar.</target>
       </trans-unit>
       <trans-unit id="clients.visits" datatype="html">
         <source>Visits</source>
@@ -1478,13 +1530,13 @@
         <source>Export appointments</source>
         <target>Exportar marcações</target>
       </trans-unit>
-      <trans-unit id="reports.previousYear" datatype="html">
-        <source>Previous year</source>
-        <target>Ano anterior</target>
+      <trans-unit id="reports.month" datatype="html">
+        <source>Month</source>
+        <target>Mês</target>
       </trans-unit>
-      <trans-unit id="reports.nextYear" datatype="html">
-        <source>Next year</source>
-        <target>Ano seguinte</target>
+      <trans-unit id="reports.year" datatype="html">
+        <source>Year</source>
+        <target>Ano</target>
       </trans-unit>
       <trans-unit id="export.title" datatype="html">
         <source>Export appointments</source>
@@ -1515,7 +1567,7 @@
         <target>Fechar</target>
       </trans-unit>
       <trans-unit id="reports.agenda.titleOf" datatype="html">
-        <source>Agenda of <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ currentYear }}"/></source>
+        <source>Agenda of <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ year() }}"/></source>
         <target>Agenda de <x id="INTERPOLATION" equiv-text="{{ monthTitle(month.month) }}"/> <x id="INTERPOLATION_1" equiv-text="{{ currentYear }}"/></target>
       </trans-unit>
       <trans-unit id="reports.agenda.clients" datatype="html">
@@ -1526,13 +1578,21 @@
         <source>{VAR_PLURAL, plural, =0 {no appointments} =1 {1 appointment, done or not} other {<x id="INTERPOLATION"/> appointments, done or not}}</source>
         <target>{VAR_PLURAL, plural, =0 {nenhuma marcação} =1 {1 marcação, feita ou por fazer} other {<x id="INTERPOLATION"/> marcações, feitas ou por fazer}}</target>
       </trans-unit>
+      <trans-unit id="reports.agenda.toComplete" datatype="html">
+        <source>Clients to complete</source>
+        <target>Clientes por concluir</target>
+      </trans-unit>
+      <trans-unit id="reports.agenda.toCompleteHint" datatype="html">
+        <source>With an appointment not completed yet</source>
+        <target>Com marcação ainda não concluída</target>
+      </trans-unit>
       <trans-unit id="reports.agenda.deposits" datatype="html">
         <source>Deposits received</source>
         <target>Sinais recebidos</target>
       </trans-unit>
-      <trans-unit id="reports.agenda.depositsCount" datatype="html">
-        <source>{VAR_PLURAL, plural, =0 {no deposits yet} =1 {1 deposit paid} other {<x id="INTERPOLATION"/> deposits paid}}</source>
-        <target>{VAR_PLURAL, plural, =0 {ainda nenhum sinal} =1 {1 sinal pago} other {<x id="INTERPOLATION"/> sinais pagos}}</target>
+      <trans-unit id="reports.agenda.depositsPending" datatype="html">
+        <source>of appointments still to complete</source>
+        <target>das marcações por concluir</target>
       </trans-unit>
       <trans-unit id="reports.agenda.total" datatype="html">
         <source>Total of the appointments</source>
@@ -1551,8 +1611,12 @@
         <target>Ganho real</target>
       </trans-unit>
       <trans-unit id="reports.agenda.hint" datatype="html">
-        <source> Cancellations and no-shows do not count as booked. Deposits given back, or still to give back, do not count. </source>
-        <target>As canceladas e as faltas não contam como marcadas. Os sinais devolvidos, ou ainda por devolver, não contam.</target>
+        <source> Cancellations and no-shows do not count as booked. Deposits count only for the appointments still to complete, and not when given back. </source>
+        <target>As canceladas e as faltas não contam como marcadas. Os sinais só contam nas marcações por concluir, e não quando devolvidos.</target>
+      </trans-unit>
+      <trans-unit id="reports.charts" datatype="html">
+        <source>Charts</source>
+        <target>Gráficos</target>
       </trans-unit>
       <trans-unit id="reports.chart.income" datatype="html">
         <source>Income per month</source>
@@ -1561,6 +1625,18 @@
       <trans-unit id="reports.chart.hours" datatype="html">
         <source>Hours worked per month</source>
         <target>Horas trabalhadas por mês</target>
+      </trans-unit>
+      <trans-unit id="reports.chart.clients" datatype="html">
+        <source>Clients per month</source>
+        <target>Clientes por mês</target>
+      </trans-unit>
+      <trans-unit id="reports.previousChart" datatype="html">
+        <source>Previous chart</source>
+        <target>Gráfico anterior</target>
+      </trans-unit>
+      <trans-unit id="reports.nextChart" datatype="html">
+        <source>Next chart</source>
+        <target>Gráfico seguinte</target>
       </trans-unit>
       <trans-unit id="reports.yearTitle" datatype="html">
         <source>The year</source>
@@ -1625,6 +1701,10 @@
       <trans-unit id="reports.costPerClientHint" datatype="html">
         <source>Expenses ÷ clients</source>
         <target>Despesas ÷ clientes</target>
+      </trans-unit>
+      <trans-unit id="reports.profitPerClientHint" datatype="html">
+        <source>Average − cost</source>
+        <target>Média − custo</target>
       </trans-unit>
       <trans-unit id="reports.expenses" datatype="html">
         <source>Expenses</source>
@@ -1717,6 +1797,14 @@
       <trans-unit id="checkin.sendCode" datatype="html">
         <source> Send me the code </source>
         <target> Enviar-me o código </target>
+      </trans-unit>
+      <trans-unit id="privacy.notice" datatype="html">
+        <source>Your details are used only to manage your account and appointments.</source>
+        <target>Os seus dados servem apenas para gerir a sua conta e as suas marcações.</target>
+      </trans-unit>
+      <trans-unit id="privacy.notice.link" datatype="html">
+        <source>Privacy policy</source>
+        <target>Política de privacidade</target>
       </trans-unit>
       <trans-unit id="code.title" datatype="html">
         <source>Check your email</source>
@@ -2278,6 +2366,26 @@
         <source> Emails about your own appointments (reminders, cancellations) are always sent. </source>
         <target> Os emails sobre as suas marcações (lembretes, cancelamentos) são sempre enviados. </target>
       </trans-unit>
+      <trans-unit id="profile.data.title" datatype="html">
+        <source>Your data</source>
+        <target>Os seus dados</target>
+      </trans-unit>
+      <trans-unit id="profile.data.hint" datatype="html">
+        <source>How we use your data, and your rights:</source>
+        <target>Como usamos os seus dados e os seus direitos:</target>
+      </trans-unit>
+      <trans-unit id="profile.data.privacy" datatype="html">
+        <source>privacy policy</source>
+        <target>política de privacidade</target>
+      </trans-unit>
+      <trans-unit id="profile.data.copy" datatype="html">
+        <source>For a copy of your data, write to nailsbyscooby.pt@gmail.com.</source>
+        <target>Para receber uma cópia dos seus dados, escreva para nailsbyscooby.pt@gmail.com.</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.button" datatype="html">
+        <source> Delete my account </source>
+        <target>Apagar a minha conta</target>
+      </trans-unit>
       <trans-unit id="profile.agendaOn" datatype="html">
         <source>Done: we will email you when a new month opens.</source>
         <target>Feito: vamos avisá-la por email quando um novo mês abrir.</target>
@@ -2285,6 +2393,30 @@
       <trans-unit id="profile.agendaOff" datatype="html">
         <source>Done: you will no longer get the &quot;agenda is open&quot; emails.</source>
         <target>Feito: deixa de receber os emails de "agenda aberta".</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.title" datatype="html">
+        <source>Delete your account?</source>
+        <target>Apagar a sua conta?</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.question" datatype="html">
+        <source>Your name, email, phone, Instagram, password and notes are deleted at once, and you are logged out. This cannot be undone.</source>
+        <target>O seu nome, email, telemóvel, Instagram, palavra-passe e notas são apagados de imediato, e a sessão termina. Não é possível desfazer.</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.kept" datatype="html">
+        <source>Your past appointments stay in the studio&apos;s accounts (date, service, price), without your name, for 10 years as the tax law asks.</source>
+        <target>As suas marcações passadas ficam na contabilidade do estúdio (data, serviço, preço), sem o seu nome, durante 10 anos, como exige a lei fiscal.</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.again" datatype="html">
+        <source>To book again later, ask the studio on Instagram to approve you again.</source>
+        <target>Para voltar a marcar mais tarde, peça ao estúdio no Instagram para a aprovar de novo.</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.confirm" datatype="html">
+        <source>Delete my account</source>
+        <target>Apagar a minha conta</target>
+      </trans-unit>
+      <trans-unit id="profile.delete.upcoming" datatype="html">
+        <source>You have an appointment coming up. Cancel it first (in My appointments), then delete your account.</source>
+        <target>Tem uma marcação para breve. Cancele-a primeiro (em As minhas marcações) e depois apague a conta.</target>
       </trans-unit>
       <trans-unit id="clientPolicies.title" datatype="html">
         <source>Booking policies</source>

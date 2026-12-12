@@ -73,6 +73,31 @@ export const routes: Routes = [
     title: $localize`:@@title.clientPolicies:Booking policies · Nails by Scooby`,
     loadComponent: () => import('./features/public/policies/policies.page').then((m) => m.PoliciesPage),
   },
+  // The legal pages (GDPR, ePrivacy, Portuguese consumer law): public, linked from the footer.
+  {
+    path: 'privacy',
+    data: TEXTURE_WITH_HEADER,
+    title: $localize`:@@title.privacy:Privacy policy · Nails by Scooby`,
+    loadComponent: () => import('./features/public/legal/privacy.page').then((m) => m.PrivacyPage),
+  },
+  {
+    path: 'cookies',
+    data: TEXTURE_WITH_HEADER,
+    title: $localize`:@@title.cookies:Cookie policy · Nails by Scooby`,
+    loadComponent: () => import('./features/public/legal/cookies.page').then((m) => m.CookiesPage),
+  },
+  {
+    path: 'terms',
+    data: TEXTURE_WITH_HEADER,
+    title: $localize`:@@title.terms:Terms of use · Nails by Scooby`,
+    loadComponent: () => import('./features/public/legal/terms.page').then((m) => m.TermsPage),
+  },
+  {
+    path: 'licenses',
+    data: TEXTURE_WITH_HEADER,
+    title: $localize`:@@title.licenses:Licenses · Nails by Scooby`,
+    loadComponent: () => import('./features/public/legal/licenses.page').then((m) => m.LicensesPage),
+  },
   {
     // The link in the reminder email. No login needed: the token in the link is the proof.
     path: 'confirm-attendance',
