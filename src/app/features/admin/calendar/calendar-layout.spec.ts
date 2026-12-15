@@ -30,6 +30,7 @@ function appointment(id: number, time: string, service: Service = 'Removal'): Ad
     attendance_confirmed: false,
     deposit_overdue: false,
     refund_due: false,
+    late_cancellation_refund: false,
   };
 }
 

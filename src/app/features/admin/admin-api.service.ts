@@ -53,6 +53,13 @@ export class AdminApiService {
     return this.post(`${id}/deposit`, null);
   }
 
+  /** The client told Scooby: she can cancel on the site, even less than 48h before, and get the deposit back. */
+  setLateCancellationRefund(id: number, allowed: boolean): Observable<AdminAppointment> {
+    return this.http
+      .put<ApiResponse<AdminAppointment>>(`${this.url}/${id}/late-cancellation-refund`, { allowed })
+      .pipe(map((r) => r.detail));
+  }
+
   cancel(id: number, message: string | null): Observable<AdminAppointment> {
     return this.post(`${id}/cancel`, message ? { message } : null);
   }

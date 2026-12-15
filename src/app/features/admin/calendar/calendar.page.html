@@ -222,6 +222,7 @@
     (editCompleted)="toEditCompleted.set(appointment)"
     (complete)="toComplete.set(appointment)"
     (noShow)="markNoShow(appointment)"
+    (lateCancellationRefund)="setLateCancellationRefund(appointment, $event)"
   />
 }
 @if (newBooking(); as start) {

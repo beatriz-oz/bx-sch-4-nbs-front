@@ -615,6 +615,27 @@
           <context context-type="linenumber">108,109</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="badge.lateCancellationRefund" datatype="html">
+        <source>Can cancel with refund</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/appointment-panel/appointment-panel.html</context>
+          <context context-type="linenumber">51,52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="panel.lateCancellationRefund" datatype="html">
+        <source>Can cancel with refund</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/appointment-panel/appointment-panel.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="panel.lateCancellationRefund.help" datatype="html">
+        <source>The client can cancel on the site even less than 48 hours before, and the deposit is refunded.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/appointment-panel/appointment-panel.html</context>
+          <context context-type="linenumber">125,126</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="panel.brokenNails" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 broken nail} other {<x id="INTERPOLATION"/> broken nails}}</source>
         <context-group purpose="location">
