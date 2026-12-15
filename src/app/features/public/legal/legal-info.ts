@@ -1,6 +1,13 @@
 import { Component, inject, input, LOCALE_ID } from '@angular/core';
 
 /**
+ * Filled in when the site is built (angular.json "define", empty there). The real values live only in the
+ * server's deploy/.env and reach the build through the Dockerfile: this repository is public.
+ */
+declare const LEGAL_CONTROLLER_NAME: string;
+declare const LEGAL_NIF: string;
+
+/**
  * Who is responsible for the site and its data, in one place: the privacy policy, the terms and the
  * footer all read it. A field left empty ('') is simply not shown.
  *
@@ -11,9 +18,9 @@ export const LEGAL = {
   /** The studio's name, as clients know it. */
   brand: 'Nails by Scooby',
   /** The person (or company) legally responsible: needed by the GDPR (art. 13) and by DL 7/2004. */
-  controllerName: '',
+  controllerName: LEGAL_CONTROLLER_NAME,
   /** Tax number (NIF): asked by DL 7/2004 for anyone selling services online. */
-  nif: '',
+  nif: LEGAL_NIF,
   address: 'Rua de Passos Manuel 228, 3.º esq., Porto, Portugal',
   email: 'nailsbyscooby.pt@gmail.com',
   instagram: 'nailsbyscooby',
