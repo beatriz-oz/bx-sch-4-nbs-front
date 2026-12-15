@@ -47,6 +47,9 @@
       @if (isActive() && appointment().attendance_confirmed) {
         <span i18n="@@badge.attendanceConfirmed" class="rounded-full bg-brand-100 px-2.5 py-1 text-brand-700">Attendance confirmed</span>
       }
+      @if (isActive() && appointment().late_cancellation_refund) {
+        <span i18n="@@badge.lateCancellationRefund" class="rounded-full bg-sky-100 px-2.5 py-1 text-sky-800">Can cancel with refund</span>
+      }
       @if (appointment().refund_due) {
         <span i18n="@@badge.refundDue" class="rounded-full bg-amber-100 px-2.5 py-1 text-amber-800">Refund due</span>
       }
@@ -90,6 +93,21 @@
       <section>
         <p i18n="@@panel.completionNotes" class="mb-1 text-sm font-medium">Notes from the appointment</p>
         <p class="rounded-lg bg-brand-50 px-3 py-2 text-sm whitespace-pre-line text-gray-800">{{ appointment().completion_notes }}</p>
+      </section>
+    }
+
+    @if (isActive() && !hasStarted()) {
+      <!-- The client told Scooby she cannot come: she cancels on the site herself and keeps the deposit -->
+      <section class="rounded-xl border border-gray-200 p-4">
+        <label class="flex items-start gap-3">
+          <input type="checkbox" [checked]="appointment().late_cancellation_refund" [disabled]="busy()"
+            (change)="lateCancellationRefund.emit(!appointment().late_cancellation_refund)"
+            class="mt-0.5 h-4 w-4 accent-gray-900" />
+          <span>
+            <span i18n="@@panel.lateCancellationRefund" class="block text-sm font-medium">Can cancel with refund</span>
+            <span i18n="@@panel.lateCancellationRefund.help" class="block text-xs text-gray-500">The client can cancel on the site even less than 48 hours before, and the deposit is refunded.</span>
+          </span>
+        </label>
       </section>
     }
 

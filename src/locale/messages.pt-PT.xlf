@@ -302,6 +302,18 @@
         <source>Refund due</source>
         <target>Reembolso pendente</target>
       </trans-unit>
+      <trans-unit id="badge.lateCancellationRefund" datatype="html">
+        <source>Can cancel with refund</source>
+        <target>Pode cancelar com reembolso</target>
+      </trans-unit>
+      <trans-unit id="panel.lateCancellationRefund" datatype="html">
+        <source>Can cancel with refund</source>
+        <target>Pode cancelar com reembolso</target>
+      </trans-unit>
+      <trans-unit id="panel.lateCancellationRefund.help" datatype="html">
+        <source>The client can cancel on the site even less than 48 hours before, and the deposit is refunded.</source>
+        <target>A cliente pode cancelar no site mesmo a menos de 48 horas, e o sinal é devolvido.</target>
+      </trans-unit>
       <trans-unit id="panel.brokenNails" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 broken nail} other {<x id="INTERPOLATION"/> broken nails}}</source>
         <target>{VAR_PLURAL, plural, =1 {1 unha partida} other {<x id="INTERPOLATION"/> unhas partidas}}</target>

@@ -1270,6 +1270,8 @@ export interface components {
             deposit_overdue: boolean;
             /** Refund Due */
             refund_due: boolean;
+            /** Late Cancellation Refund */
+            late_cancellation_refund: boolean;
         };
         /** AdminPayments */
         AdminPayments: {
@@ -1391,6 +1393,8 @@ export interface components {
             /** Cancelled By */
             cancelled_by: number | null;
             cancellation_reason: components["schemas"]["CancellationReason"] | null;
+            /** Late Cancellation Refund */
+            late_cancellation_refund: boolean;
             /**
              * Deposit Required
              * @description Whether this service needs the deposit at all (the rule stays here, not in the frontend).

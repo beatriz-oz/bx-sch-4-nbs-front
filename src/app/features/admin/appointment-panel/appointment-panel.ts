@@ -26,6 +26,8 @@ export class AppointmentPanel {
   readonly editCompleted = output<void>();
   readonly complete = output<void>();
   readonly noShow = output<void>();
+  /** Allow (true) or take back (false) a late cancellation with the deposit back. */
+  readonly lateCancellationRefund = output<boolean>();
 
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly serviceLabels = SERVICE_LABELS;

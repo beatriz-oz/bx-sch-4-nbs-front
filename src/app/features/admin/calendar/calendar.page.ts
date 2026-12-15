@@ -245,6 +245,11 @@ export class CalendarPage {
     }
   }
 
+  /** No question first: it only changes what the client sees when she cancels, and is undone with the same click. */
+  setLateCancellationRefund(appointment: AdminAppointment, allowed: boolean): void {
+    this.run(this.api.setLateCancellationRefund(appointment.id, allowed));
+  }
+
   /** Puts the updated appointment (returned by the API) in place of the old one. */
   replace(updated: AdminAppointment): void {
     this.appointments.update((list) => list.map((item) => (item.id === updated.id ? updated : item)));
