@@ -100,8 +100,9 @@
       <!-- The client told Scooby she cannot come: she cancels on the site herself and keeps the deposit -->
       <section class="rounded-xl border border-gray-200 p-4">
         <label class="flex items-start gap-3">
-          <input type="checkbox" [checked]="appointment().late_cancellation_refund" [disabled]="busy()"
-            (change)="lateCancellationRefund.emit(!appointment().late_cancellation_refund)"
+          <!-- The box goes back to the saved value at once: it only changes when the API has saved it -->
+          <input #refundBox type="checkbox" [checked]="appointment().late_cancellation_refund" [disabled]="busy()"
+            (change)="refundBox.checked = appointment().late_cancellation_refund; lateCancellationRefund.emit(!appointment().late_cancellation_refund)"
             class="mt-0.5 h-4 w-4 accent-gray-900" />
           <span>
             <span i18n="@@panel.lateCancellationRefund" class="block text-sm font-medium">Can cancel with refund</span>
