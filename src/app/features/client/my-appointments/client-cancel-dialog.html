@@ -18,6 +18,11 @@
           <span i18n="@@myAppointments.cancel.accept">I understand and want to cancel.</span>
         </label>
       </div>
+    } @else if (appointment().late_cancellation_refund && appointment().deposit_paid_at) {
+      <!-- Scooby allowed it for this appointment: no deposit to lose, whatever the time left -->
+      <p i18n="@@myAppointments.cancel.allowed" class="mt-4 rounded-xl bg-green-50 p-4 text-sm text-green-800">
+        Scooby allowed it: you can cancel this appointment, even less than 48 hours before, and your deposit is refunded.
+      </p>
     } @else {
       <p i18n="@@myAppointments.cancel.info" class="mt-4 text-sm text-gray-600">
         Scooby is told right away. If you paid the deposit and cancel more than 48 hours before, it is refunded.
