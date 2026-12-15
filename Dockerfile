@@ -8,7 +8,14 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npx ng build
+# Who is legally responsible for the site, shown on the legal pages: from the server's deploy/.env
+# (compose build args), never in this public repository. Empty: the pages show only the brand.
+ARG LEGAL_CONTROLLER_NAME=""
+ARG LEGAL_NIF=""
+# JSON.stringify: a name with quotes or accents stays a valid string in the code.
+RUN npx ng build \
+  --define "LEGAL_CONTROLLER_NAME=$(node -p 'JSON.stringify(process.env.LEGAL_CONTROLLER_NAME || "")')" \
+  --define "LEGAL_NIF=$(node -p 'JSON.stringify(process.env.LEGAL_NIF || "")')"
 
 # 2. Serve: only the built files.
 FROM caddy:2-alpine
