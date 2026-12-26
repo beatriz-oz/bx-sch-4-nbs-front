@@ -19,15 +19,18 @@ import {
 } from '../../../core/api/types';
 import { AuthService } from '../../../core/auth/auth.service';
 import { studioToday } from '../../../core/dates';
+import { STUDIO_MESSAGE_URL } from '../../../shared/studio-links';
 import { ART_LEVEL_HINTS, EXTRA_LABELS, SERVICE_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { ClientApiService } from '../client-api.service';
 
-type Step = 'service' | 'time' | 'summary' | 'done';
+type Step = 'service' | 'time' | 'summary' | 'done' | 'removal' | 'requested';
 
 /**
  * The client books in four steps: service → day and time → summary with the
  * estimate and the policies → done. Each step only asks what it needs.
+ * A removal has no day and time here: she sends a request and agrees them with the studio on Instagram
+ * (service → removal → requested).
  * With ?change=<id>, the same steps change an existing appointment (no policies to accept again).
  */
 @Component({
@@ -39,7 +42,7 @@ export class BookingPage {
   private readonly api = inject(ClientApiService);
   protected readonly auth = inject(AuthService);
 
-  protected readonly services: Service[] = ['Application', 'Maintenance', 'Removal'];
+  protected readonly messageUrl = STUDIO_MESSAGE_URL;
   protected readonly sizes: NailSize[] = ['S', 'M', 'L', 'XL', 'XXL'];
   protected readonly artLevels: NailArtLevel[] = ['Level 1', 'Level 2', 'Level 3'];
   protected readonly serviceLabels = SERVICE_LABELS;
@@ -48,6 +51,11 @@ export class BookingPage {
 
   /** The appointment being changed, or null when booking a new one. */
   readonly changing = signal<Appointment | null>(null);
+
+  /** An appointment cannot become a removal: that one is agreed with the studio. */
+  readonly services = computed<Service[]>(() =>
+    this.changing() ? ['Application', 'Maintenance'] : ['Application', 'Maintenance', 'Removal'],
+  );
 
   readonly step = signal<Step>('service');
   readonly busy = signal(false);
@@ -106,12 +114,23 @@ export class BookingPage {
   // --- step 4: done ---
   readonly booking = signal<Booking | null>(null);
 
+  // --- a removal: only a request ---
+  readonly removalNotes = signal('');
+  /** She already asked and has no day and time yet: she sees that instead of asking again. */
+  readonly hasPendingRemoval = signal(false);
+
   constructor() {
     this.api.prices().subscribe((prices) => this.prices.set(prices));
 
     const changeId = Number(inject(ActivatedRoute).snapshot.queryParamMap.get('change'));
     if (changeId) {
       this.loadAppointmentToChange(changeId);
+    } else {
+      this.api.pendingRemovalRequest().subscribe({
+        next: (request) => this.hasPendingRemoval.set(request !== null),
+        // Not known: the API still refuses a second request.
+        error: () => undefined,
+      });
     }
   }
 
@@ -184,6 +203,44 @@ export class BookingPage {
       this.selectedSlot.set(null);
     }
     this.nailSize.set(size);
+  }
+
+  /** From the service to what comes next: the day and time, or the request when it is a removal. */
+  continueFromService(): void {
+    if (this.service() !== 'Removal') {
+      this.goToTime();
+      return;
+    }
+    this.error.set(null);
+    this.step.set(this.hasPendingRemoval() ? 'requested' : 'removal');
+  }
+
+  requestRemoval(): void {
+    this.busy.set(true);
+    this.error.set(null);
+    this.api.requestRemoval(this.removalNotes().trim() || null).subscribe({
+      next: () => this.showRequested(),
+      error: (error: unknown) => {
+        if (error instanceof HttpErrorResponse && error.status === 409) {
+          // Already asked (e.g. in another tab): what she wanted is done.
+          this.showRequested();
+          return;
+        }
+        this.busy.set(false);
+        this.error.set(apiErrorMessage(error));
+      },
+    });
+  }
+
+  private showRequested(): void {
+    this.busy.set(false);
+    this.hasPendingRemoval.set(true);
+    this.step.set('requested');
+  }
+
+  goBack(): void {
+    this.step.set(this.step() === 'summary' ? 'time' : 'service');
+    this.error.set(null);
   }
 
   goToTime(): void {

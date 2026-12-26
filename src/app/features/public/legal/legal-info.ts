@@ -28,7 +28,7 @@ export const LEGAL = {
   hostingPt: 'OVHcloud, no Canadá (alojamento do servidor e das cópias de segurança)',
   hostingEn: 'OVHcloud, in Canada (hosting of the server and of the backups)',
   /** The date of the last change to these texts (shown at the top of each page). */
-  updatedAt: '2026-12-12',
+  updatedAt: '2026-12-26',
   /** Mandatory link in Portugal (DL 156/2005, as changed by DL 74/2017). */
   complaintsBook: 'https://www.livroreclamacoes.pt',
   /** Alternative dispute resolution for Porto (Lei 144/2015): consumers must be told about one. */

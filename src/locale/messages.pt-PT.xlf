@@ -194,6 +194,14 @@
         <source>Calendar</source>
         <target>Agenda</target>
       </trans-unit>
+      <trans-unit id="nav.removals" datatype="html">
+        <source>Removals</source>
+        <target>Remoções</target>
+      </trans-unit>
+      <trans-unit id="nav.removals.waiting" datatype="html">
+        <source> waiting for a day and time</source>
+        <target> à espera de dia e hora</target>
+      </trans-unit>
       <trans-unit id="nav.payments" datatype="html">
         <source>Payments</source>
         <target>Pagamentos</target>
@@ -233,6 +241,10 @@
       <trans-unit id="title.calendar" datatype="html">
         <source>Calendar · Nails by Scooby</source>
         <target>Agenda · Nails by Scooby</target>
+      </trans-unit>
+      <trans-unit id="title.removals" datatype="html">
+        <source>Removals · Nails by Scooby</source>
+        <target>Remoções · Nails by Scooby</target>
       </trans-unit>
       <trans-unit id="title.payments" datatype="html">
         <source>Payments · Nails by Scooby</source>
@@ -1074,6 +1086,14 @@
         <source>Day</source>
         <target>Dia</target>
       </trans-unit>
+      <trans-unit id="expenses.notes" datatype="html">
+        <source>Notes (optional)</source>
+        <target>Notas (opcional)</target>
+      </trans-unit>
+      <trans-unit id="expenses.notesExample" datatype="html">
+        <source>e.g. Shop, invoice number, what it was for</source>
+        <target>ex.: Loja, n.º da fatura, para que foi</target>
+      </trans-unit>
       <trans-unit id="expenses.invalid" datatype="html">
         <source>Fill in the description, the amount and the day.</source>
         <target>Preencha a descrição, o valor e o dia.</target>
@@ -1529,6 +1549,38 @@
       <trans-unit id="prices.saved" datatype="html">
         <source><x id="count" equiv-text="changed.length"/> price(s) updated. New estimates use them from now on.</source>
         <target><x id="count" equiv-text="changed.length"/> preço(s) atualizado(s). As novas estimativas já os usam.</target>
+      </trans-unit>
+      <trans-unit id="removals.title" datatype="html">
+        <source>Removals</source>
+        <target>Remoções</target>
+      </trans-unit>
+      <trans-unit id="removals.subtitle" datatype="html">
+        <source> Clients who asked for a removal. Agree the day and time on Instagram, then set it here to book it. </source>
+        <target> Clientes que pediram uma remoção. Combine o dia e a hora no Instagram e depois indique-os aqui para marcar. </target>
+      </trans-unit>
+      <trans-unit id="removals.askedAt" datatype="html">
+        <source>Asked on</source>
+        <target>Pedido em</target>
+      </trans-unit>
+      <trans-unit id="removals.schedule" datatype="html">
+        <source>Set day and time</source>
+        <target>Indicar dia e hora</target>
+      </trans-unit>
+      <trans-unit id="removals.dismiss" datatype="html">
+        <source>Remove from the list</source>
+        <target>Retirar da lista</target>
+      </trans-unit>
+      <trans-unit id="removals.empty" datatype="html">
+        <source> No removal requests waiting. </source>
+        <target> Nenhum pedido de remoção à espera. </target>
+      </trans-unit>
+      <trans-unit id="removals.booked" datatype="html">
+        <source>Booked for <x id="name" equiv-text="name"/>: <x id="when" equiv-text="when"/>. It is already in the calendar.</source>
+        <target>Marcado para <x id="name" equiv-text="name"/>: <x id="when" equiv-text="when"/>. Já está na agenda.</target>
+      </trans-unit>
+      <trans-unit id="removals.dismissQuestion" datatype="html">
+        <source>Remove <x id="name" equiv-text="request.client.name"/>&apos;s request from the list? Nothing is booked and no email is sent.</source>
+        <target>Retirar da lista o pedido de <x id="name" equiv-text="request.client.name"/>? Nada é marcado e não é enviado nenhum email.</target>
       </trans-unit>
       <trans-unit id="reports.title" datatype="html">
         <source>Reports</source>
@@ -2082,9 +2134,9 @@
         <source>For nails done here in the last 35 days</source>
         <target>Para unhas feitas aqui nos últimos 35 dias</target>
       </trans-unit>
-      <trans-unit id="book.service.removal.hint" datatype="html">
-        <source>Taking the nails off</source>
-        <target>Retirar as unhas</target>
+      <trans-unit id="book.service.removal.request" datatype="html">
+        <source>Taking the nails off. We agree the day and time on Instagram</source>
+        <target>Tirar as unhas. O dia e a hora combinam-se no Instagram</target>
       </trans-unit>
       <trans-unit id="book.from" datatype="html">
         <source>from</source>
@@ -2117,6 +2169,38 @@
       <trans-unit id="book.otherProfessional.hint" datatype="html">
         <source>They need a complete removal first.</source>
         <target>É preciso fazer uma remoção completa primeiro.</target>
+      </trans-unit>
+      <trans-unit id="book.removal.title" datatype="html">
+        <source>Ask for a removal</source>
+        <target>Pedir uma remoção</target>
+      </trans-unit>
+      <trans-unit id="book.removal.how" datatype="html">
+        <source> Removals are booked by message. Send the request here, then message @nailsbyscooby on Instagram to agree the day and time. </source>
+        <target> As remoções são marcadas por mensagem. Envie o pedido aqui e depois mande mensagem à @nailsbyscooby no Instagram para combinar o dia e a hora. </target>
+      </trans-unit>
+      <trans-unit id="book.removal.notes" datatype="html">
+        <source>Anything Scooby should know? (optional)</source>
+        <target>Algo que a Scooby deva saber? (opcional)</target>
+      </trans-unit>
+      <trans-unit id="book.removal.notesExample" datatype="html">
+        <source>e.g. Days that suit you, what you have on your nails</source>
+        <target>ex.: Dias que lhe dão jeito, o que tem nas unhas</target>
+      </trans-unit>
+      <trans-unit id="book.removal.done" datatype="html">
+        <source>Removal request sent</source>
+        <target>Pedido de remoção enviado</target>
+      </trans-unit>
+      <trans-unit id="book.removal.next" datatype="html">
+        <source> One more step: message @nailsbyscooby on Instagram to agree the day and time. Then your removal shows up in &quot;My appointments&quot;. </source>
+        <target> Falta um passo: mande mensagem à @nailsbyscooby no Instagram para combinar o dia e a hora. Depois a remoção aparece em "As minhas marcações". </target>
+      </trans-unit>
+      <trans-unit id="book.removal.message" datatype="html">
+        <source>Message @nailsbyscooby</source>
+        <target>Enviar mensagem à @nailsbyscooby</target>
+      </trans-unit>
+      <trans-unit id="book.done.myAppointments" datatype="html">
+        <source> See my appointments </source>
+        <target> Ver as minhas marcações </target>
       </trans-unit>
       <trans-unit id="book.time.title" datatype="html">
         <source>Choose a day and time</source>
@@ -2210,13 +2294,13 @@
         <source>To log in again later and follow your appointments.</source>
         <target>Para voltar a entrar mais tarde e acompanhar as suas marcações.</target>
       </trans-unit>
-      <trans-unit id="book.done.myAppointments" datatype="html">
-        <source> See my appointments </source>
-        <target> Ver as minhas marcações </target>
-      </trans-unit>
       <trans-unit id="book.next" datatype="html">
         <source> Continue </source>
         <target> Continuar </target>
+      </trans-unit>
+      <trans-unit id="book.removal.send" datatype="html">
+        <source> Send request </source>
+        <target> Enviar pedido </target>
       </trans-unit>
       <trans-unit id="book.change.save" datatype="html">
         <source>Save changes</source>
@@ -2333,6 +2417,14 @@
       <trans-unit id="myAppointments.book" datatype="html">
         <source> Book </source>
         <target> Marcar </target>
+      </trans-unit>
+      <trans-unit id="myAppointments.removal" datatype="html">
+        <source>Removal requested, still without a day and time</source>
+        <target>Remoção pedida, ainda sem dia e hora</target>
+      </trans-unit>
+      <trans-unit id="myAppointments.removalHint" datatype="html">
+        <source>Message @nailsbyscooby on Instagram to agree them, if you have not yet.</source>
+        <target>Mande mensagem à @nailsbyscooby no Instagram para os combinar, se ainda não o fez.</target>
       </trans-unit>
       <trans-unit id="myAppointments.upcoming" datatype="html">
         <source>Next appointments</source>
@@ -2465,6 +2557,10 @@
       <trans-unit id="simulator.maintenance.hint" datatype="html">
         <source>For nails done here recently</source>
         <target>Para unhas feitas aqui recentemente</target>
+      </trans-unit>
+      <trans-unit id="book.service.removal.hint" datatype="html">
+        <source>Taking the nails off</source>
+        <target>Retirar as unhas</target>
       </trans-unit>
       <trans-unit id="simulator.choose" datatype="html">
         <source>Choose the service, the size and the nail art to see the price.</source>

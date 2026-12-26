@@ -24,6 +24,15 @@
   }
 
   @if (loaded()) {
+    @if (hasPendingRemoval()) {
+      <div class="mt-6 rounded-2xl border border-brand-500 bg-brand-50 p-4">
+        <p i18n="@@myAppointments.removal" class="font-semibold">Removal requested, still without a day and time</p>
+        <p i18n="@@myAppointments.removalHint" class="mt-1 text-sm text-gray-700">Message @nailsbyscooby on Instagram to agree them, if you have not yet.</p>
+        <a [href]="messageUrl" target="_blank" rel="noopener noreferrer" i18n="@@book.removal.message"
+          class="mt-2 inline-block text-sm font-medium underline">Message @nailsbyscooby</a>
+      </div>
+    }
+
     <h3 i18n="@@myAppointments.upcoming" class="mt-8 mb-3 font-semibold">Next appointments</h3>
     <div class="space-y-3">
       @for (appointment of upcoming(); track appointment.id) {

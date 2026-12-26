@@ -5,6 +5,7 @@ import { apiErrorMessage } from '../../../core/api/errors';
 import { Appointment, AppointmentStatus, Cancellation, Service } from '../../../core/api/types';
 import { AuthService } from '../../../core/auth/auth.service';
 import { SERVICE_LABELS, STATUS_LABELS } from '../../../shared/labels';
+import { STUDIO_MESSAGE_URL } from '../../../shared/studio-links';
 import { ClientApiService } from '../client-api.service';
 import { AppointmentCard } from './appointment-card';
 import { ClientCancelDialog } from './client-cancel-dialog';
@@ -26,6 +27,9 @@ export class MyAppointmentsPage {
   readonly loaded = signal(false);
   readonly error = signal<string | null>(null);
   readonly notice = signal<string | null>(null);
+  /** She asked for a removal and it has no day and time yet. */
+  readonly hasPendingRemoval = signal(false);
+  protected readonly messageUrl = STUDIO_MESSAGE_URL;
   readonly toCancel = signal<Appointment | null>(null);
 
   private readonly now = Date.now();
@@ -68,6 +72,11 @@ export class MyAppointmentsPage {
 
   constructor() {
     this.load();
+    this.api.pendingRemovalRequest().subscribe({
+      next: (request) => this.hasPendingRemoval.set(request !== null),
+      // Only a reminder: without it, the page still works.
+      error: () => undefined,
+    });
     // A new filter starts again from the first page.
     effect(() => {
       this.historyStatus();

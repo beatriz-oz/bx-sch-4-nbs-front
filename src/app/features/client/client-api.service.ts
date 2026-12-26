@@ -16,6 +16,7 @@ import {
   Policy,
   PriceList,
   PriceSimulation,
+  RemovalRequest,
 } from '../../core/api/types';
 
 /** The endpoints a client uses. Each method returns just the "detail". */
@@ -73,6 +74,20 @@ export class ClientApiService {
 
   myAppointments(): Observable<Appointment[]> {
     return this.http.get<ApiResponse<Appointment[]>>(`${this.api}/appointments`).pipe(map((r) => r.detail));
+  }
+
+  /** Asks for a removal, without a day or time: they are agreed with the studio on Instagram. */
+  requestRemoval(notes: string | null): Observable<RemovalRequest> {
+    return this.http
+      .post<ApiResponse<RemovalRequest>>(`${this.api}/removal-requests`, { notes })
+      .pipe(map((r) => r.detail));
+  }
+
+  /** Her removal request still without a day and time, or null. */
+  pendingRemovalRequest(): Observable<RemovalRequest | null> {
+    return this.http
+      .get<ApiResponse<RemovalRequest | null>>(`${this.api}/removal-requests/pending`)
+      .pipe(map((r) => r.detail));
   }
 
   cancel(id: number, acceptDepositLoss: boolean): Observable<Cancellation> {

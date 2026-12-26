@@ -14,6 +14,11 @@ export const adminRoutes: Routes = [
         loadComponent: () => import('./calendar/calendar.page').then((m) => m.CalendarPage),
       },
       {
+        path: 'removals',
+        title: $localize`:@@title.removals:Removals · Nails by Scooby`,
+        loadComponent: () => import('./removals/removals.page').then((m) => m.RemovalsPage),
+      },
+      {
         path: 'payments',
         title: $localize`:@@title.payments:Payments · Nails by Scooby`,
         loadComponent: () => import('./payments/payments.page').then((m) => m.PaymentsPage),
