@@ -50,6 +50,7 @@ export class ExpensesPage {
     // Text, not type="number": a number box drops "10,50" when the browser isn't in Portuguese.
     // Comma or dot, up to 2 decimals, more than 0.
     amount: ['', [Validators.required, Validators.pattern(/^\s*(?!0+([.,]0{1,2})?\s*$)\d+([.,]\d{1,2})?\s*$/)]],
+    notes: ['', Validators.maxLength(1000)],
   });
 
   readonly total = computed(() => this.expenses().reduce((sum, expense) => sum + Number(expense.amount), 0));
@@ -88,12 +89,13 @@ export class ExpensesPage {
       description: expense.description,
       category: expense.category,
       amount: Number(expense.amount).toFixed(2).replace('.', ','),
+      notes: expense.notes ?? '',
     });
   }
 
   cancelEdit(): void {
     this.editing.set(null);
-    this.form.reset({ day: this.defaultDay(), description: '', category: 'Products', amount: '' });
+    this.form.reset({ day: this.defaultDay(), description: '', category: 'Products', amount: '', notes: '' });
   }
 
   save(): void {
@@ -107,6 +109,7 @@ export class ExpensesPage {
       description: value.description,
       category: value.category,
       amount: Number(value.amount.trim().replace(',', '.')).toFixed(2),
+      notes: value.notes.trim() || null,
     };
     const editing = this.editing();
     const request = editing ? this.api.updateExpense(editing.id, data) : this.api.addExpense(data);

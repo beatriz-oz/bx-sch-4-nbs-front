@@ -37,6 +37,7 @@ export type Booking = Schemas['BookingResult'];
 export type Appointment = Schemas['AppointmentResult'];
 export type CancellationRequest = Schemas['CancellationRequest'];
 export type Cancellation = Schemas['CancellationResult'];
+export type RemovalRequest = Schemas['RemovalRequestResult'];
 export type Policy = Schemas['PolicyResult'];
 export type PriceList = Schemas['PriceList'];
 
@@ -67,6 +68,7 @@ export type YearReport = Schemas['YearReport'];
 export type Expense = Schemas['ExpenseResult'];
 export type ExpenseSet = Schemas['ExpenseSet'];
 export type ExpenseCategory = Schemas['ExpenseCategory'];
+export type AdminRemovalRequest = Schemas['AdminRemovalRequestResult'];
 export type ClientProfile = Schemas['ClientProfile'];
 
 // Enums

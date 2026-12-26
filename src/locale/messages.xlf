@@ -366,91 +366,105 @@
         <source>Admin menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.title" datatype="html">
         <source>Menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">22,23</context>
+          <context context-type="linenumber">26,27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.close" datatype="html">
         <source>Close the menu</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.calendar" datatype="html">
         <source>Calendar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">35,37</context>
+          <context context-type="linenumber">39,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.removals" datatype="html">
+        <source>Removals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
+          <context context-type="linenumber">49,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="nav.removals.waiting" datatype="html">
+        <source> waiting for a day and time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
+          <context context-type="linenumber">52,54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.payments" datatype="html">
         <source>Payments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">45,47</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.reports" datatype="html">
         <source>Reports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">74,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.expenses" datatype="html">
         <source>Expenses</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">65,67</context>
+          <context context-type="linenumber">84,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.clients" datatype="html">
         <source>Clients</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">75,77</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.openingHours" datatype="html">
         <source>Opening hours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">85,87</context>
+          <context context-type="linenumber">104,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.preApproved" datatype="html">
         <source>Pre-approved Instagram</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">95,97</context>
+          <context context-type="linenumber">114,116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.prices" datatype="html">
         <source>Prices</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">124,126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.policies" datatype="html">
         <source>Policies</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="nav.account" datatype="html">
         <source>My account</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin-shell/admin-shell.html</context>
-          <context context-type="linenumber">125,127</context>
+          <context context-type="linenumber">144,146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.calendar" datatype="html">
@@ -460,74 +474,81 @@
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="title.removals" datatype="html">
+        <source>Removals · Nails by Scooby</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="title.payments" datatype="html">
         <source>Payments · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.reports" datatype="html">
         <source>Reports · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.expenses" datatype="html">
         <source>Expenses · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.clients" datatype="html">
         <source>Clients · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.clientProfile" datatype="html">
         <source>Client · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.openingHours" datatype="html">
         <source>Opening hours · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.prices" datatype="html">
         <source>Prices · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.policies" datatype="html">
         <source>Policies · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.preApproved" datatype="html">
         <source>Pre-approved Instagram · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="title.account" datatype="html">
         <source>My account · Nails by Scooby</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/admin.routes.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dialog.close" datatype="html">
@@ -630,7 +651,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">198,199</context>
+          <context context-type="linenumber">227,228</context>
         </context-group>
       </trans-unit>
       <trans-unit id="panel.otherProfessional" datatype="html">
@@ -659,7 +680,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">204,206</context>
+          <context context-type="linenumber">233,235</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/appointment-card.html</context>
@@ -1108,7 +1129,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">314,315</context>
+          <context context-type="linenumber">343,344</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.saveChanges" datatype="html">
@@ -1133,21 +1154,21 @@
         <source>Choose a client, or register a new one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">233</context>
+          <context context-type="linenumber">243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.error.newClient" datatype="html">
         <source>Fill in the new client&apos;s name, last name, email and phone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">236</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.error.details" datatype="html">
         <source>Choose the nail size and the nail art level.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">249</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/completed-edit-dialog/completed-edit-dialog.ts</context>
@@ -1158,14 +1179,14 @@
         <source>Choose what is traded (nails or press-ons) and how long it takes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.error.notes" datatype="html">
         <source>Describe the service in the notes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">245</context>
+          <context context-type="linenumber">255</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/completed-edit-dialog/completed-edit-dialog.ts</context>
@@ -1176,28 +1197,28 @@
         <source>Check the date, time and price.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">258</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.overlap.title" datatype="html">
         <source>Another appointment at this time</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">265</context>
+          <context context-type="linenumber">275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.overlap.message" datatype="html">
         <source>This time overlaps the appointments below. Book it anyway?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">276</context>
         </context-group>
       </trans-unit>
       <trans-unit id="booking.overlap.proceed" datatype="html">
         <source>Book anyway</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/booking-drawer/booking-drawer.ts</context>
-          <context context-type="linenumber">270</context>
+          <context context-type="linenumber">280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.today" datatype="html">
@@ -1336,7 +1357,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">140,141</context>
+          <context context-type="linenumber">169,170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.tue" datatype="html">
@@ -1351,7 +1372,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">141,142</context>
+          <context context-type="linenumber">170,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.wed" datatype="html">
@@ -1366,7 +1387,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">142,143</context>
+          <context context-type="linenumber">171,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.thu" datatype="html">
@@ -1381,7 +1402,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">143,144</context>
+          <context context-type="linenumber">172,173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.fri" datatype="html">
@@ -1396,7 +1417,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">173,174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.sat" datatype="html">
@@ -1411,7 +1432,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">145,146</context>
+          <context context-type="linenumber">174,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="weekday.sun" datatype="html">
@@ -1426,7 +1447,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">175,176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calendar.more" datatype="html">
@@ -1697,7 +1718,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">51,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.filterStatus" datatype="html">
@@ -1708,7 +1729,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.all" datatype="html">
@@ -1719,7 +1740,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">57,58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.upcoming" datatype="html">
@@ -1737,7 +1758,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.allServices" datatype="html">
@@ -1748,7 +1769,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">58,59</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profile.editAppointment" datatype="html">
@@ -1766,7 +1787,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">70,72</context>
+          <context context-type="linenumber">79,81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profile.noHistory" datatype="html">
@@ -1784,7 +1805,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">77,78</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.range" datatype="html">
@@ -1795,7 +1816,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">81,82</context>
+          <context context-type="linenumber">90,91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="history.next" datatype="html">
@@ -1806,7 +1827,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">92,93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.loading" datatype="html">
@@ -1824,16 +1845,20 @@
           <context context-type="linenumber">127,130</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">54,58</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
           <context context-type="linenumber">376,379</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">258,262</context>
+          <context context-type="linenumber">287,291</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">90,94</context>
+          <context context-type="linenumber">99,103</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/public/policies/policies.page.html</context>
@@ -2298,39 +2323,53 @@
           <context context-type="linenumber">36,37</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="expenses.notes" datatype="html">
+        <source>Notes (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="expenses.notesExample" datatype="html">
+        <source>e.g. Shop, invoice number, what it was for</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="expenses.invalid" datatype="html">
         <source>Fill in the description, the amount and the day.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">41,43</context>
+          <context context-type="linenumber">46,48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.saveChanges" datatype="html">
         <source>Save changes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">50,51</context>
+          <context context-type="linenumber">55,56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.add" datatype="html">
         <source>Add expense</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">52,53</context>
+          <context context-type="linenumber">57,58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.cancelEdit" datatype="html">
         <source>Cancel</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">57,60</context>
+          <context context-type="linenumber">62,65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="hours.previousMonth" datatype="html">
         <source>Previous month</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">70</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -2338,14 +2377,14 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="hours.nextMonth" datatype="html">
         <source>Next month</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">73</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/opening-hours/opening-hours.page.html</context>
@@ -2353,35 +2392,35 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.seeReports" datatype="html">
         <source>See the profit in the reports</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">71,74</context>
+          <context context-type="linenumber">76,79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.edit" datatype="html">
         <source>Edit</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">85,86</context>
+          <context context-type="linenumber">93,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.remove" datatype="html">
         <source>Remove</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">87,89</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.table.total" datatype="html">
         <source>Total</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">92,93</context>
+          <context context-type="linenumber">100,101</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/reports/reports.page.html</context>
@@ -2392,21 +2431,21 @@
         <source>No expenses in this month.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.html</context>
-          <context context-type="linenumber">96,99</context>
+          <context context-type="linenumber">104,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="expenses.removeQuestion" datatype="html">
         <source>Remove &quot;<x id="description" equiv-text="expense.description"/>&quot;?</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.ts</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="confirm.remove" datatype="html">
         <source>Remove</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/expenses/expenses.page.ts</context>
-          <context context-type="linenumber">134</context>
+          <context context-type="linenumber">137</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/pre-approved/pre-approved.page.ts</context>
@@ -3126,6 +3165,66 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/admin/prices/prices.page.ts</context>
           <context context-type="linenumber">114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.title" datatype="html">
+        <source>Removals</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">2,3</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.subtitle" datatype="html">
+        <source> Clients who asked for a removal. Agree the day and time on Instagram, then set it here to book it. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">4,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.askedAt" datatype="html">
+        <source>Asked on</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.schedule" datatype="html">
+        <source>Set day and time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">42,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.dismiss" datatype="html">
+        <source>Remove from the list</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.empty" datatype="html">
+        <source> No removal requests waiting. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.booked" datatype="html">
+        <source>Booked for <x id="name" equiv-text="name"/>: <x id="when" equiv-text="when"/>. It is already in the calendar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removals.dismissQuestion" datatype="html">
+        <source>Remove <x id="name" equiv-text="request.client.name"/>&apos;s request from the list? Nothing is booked and no email is sent.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/admin/removals/removals.page.ts</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="reports.title" datatype="html">
@@ -4358,15 +4457,11 @@
           <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="book.service.removal.hint" datatype="html">
-        <source>Taking the nails off</source>
+      <trans-unit id="book.service.removal.request" datatype="html">
+        <source>Taking the nails off. We agree the day and time on Instagram</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
           <context context-type="linenumber">40,42</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/public/price-simulator/price-simulator.page.html</context>
-          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.from" datatype="html">
@@ -4453,67 +4548,131 @@
           <context context-type="linenumber">89,91</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="book.removal.title" datatype="html">
+        <source>Ask for a removal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.how" datatype="html">
+        <source> Removals are booked by message. Send the request here, then message @nailsbyscooby on Instagram to agree the day and time. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.notes" datatype="html">
+        <source>Anything Scooby should know? (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.notesExample" datatype="html">
+        <source>e.g. Days that suit you, what you have on your nails</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.done" datatype="html">
+        <source>Removal request sent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">133,134</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.next" datatype="html">
+        <source> One more step: message @nailsbyscooby on Instagram to agree the day and time. Then your removal shows up in &quot;My appointments&quot;. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">135,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.message" datatype="html">
+        <source>Message @nailsbyscooby</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">139,140</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
+          <context context-type="linenumber">32,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.done.myAppointments" datatype="html">
+        <source> See my appointments </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">142,146</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">330,334</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="book.time.title" datatype="html">
         <source>Choose a day and time</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">119,121</context>
+          <context context-type="linenumber">148,150</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.keepTime" datatype="html">
         <source>Keep the current time</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">125,126</context>
+          <context context-type="linenumber">154,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.orPick" datatype="html">
         <source>Or choose a new one:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">128,131</context>
+          <context context-type="linenumber">157,160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.time.none" datatype="html">
         <source> No free times this month. Try the next one, or follow @nailsbyscooby on Instagram to know when the agenda opens. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">163,166</context>
+          <context context-type="linenumber">192,195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.time.zone" datatype="html">
         <source>Times in Lisbon time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">178,182</context>
+          <context context-type="linenumber">207,211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.summary.title" datatype="html">
         <source>Review and confirm</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">184,186</context>
+          <context context-type="linenumber">213,215</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.maintenanceAsApplication" datatype="html">
         <source> Your last appointment here was more than 35 days before this date, so it is priced as a new application. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">210,214</context>
+          <context context-type="linenumber">239,243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.extras.possible" datatype="html">
         <source>Possible extras, paid on the day</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">216,217</context>
+          <context context-type="linenumber">245,246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.extras.each" datatype="html">
         <source>each</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">223,224</context>
+          <context context-type="linenumber">252,253</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/public/price-simulator/price-simulator.page.html</context>
@@ -4524,91 +4683,91 @@
         <source> The booking policies you accepted still apply, and the deposit stays the same. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">234,236</context>
+          <context context-type="linenumber">263,265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.policies" datatype="html">
         <source>Booking policies</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">240,241</context>
+          <context context-type="linenumber">269,270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.policies.hide" datatype="html">
         <source>Hide</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">244,245</context>
+          <context context-type="linenumber">273,274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.policies.read" datatype="html">
         <source>Read</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">245,246</context>
+          <context context-type="linenumber">274,275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.policies.accept" datatype="html">
         <source>I have read and accept the booking policies, including the deposit and the cancellation rules.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">253,255</context>
+          <context context-type="linenumber">282,284</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.done" datatype="html">
         <source>Appointment changed!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">268,270</context>
+          <context context-type="linenumber">297,299</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.title" datatype="html">
         <source>Appointment booked!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">270,272</context>
+          <context context-type="linenumber">299,301</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.doneHint" datatype="html">
         <source> Scooby was told. Before the new date, you will get a reminder email. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">279,281</context>
+          <context context-type="linenumber">308,310</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.next" datatype="html">
         <source>What happens now</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">283,284</context>
+          <context context-type="linenumber">312,313</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.deposit" datatype="html">
         <source>@nailsbyscooby will contact you on Instagram about the deposit, which secures your appointment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">285,286</context>
+          <context context-type="linenumber">314,315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.reminder" datatype="html">
         <source>24 hours before, you will get a reminder email. You can let us know you are coming with the link in it.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">315,316</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.cancel" datatype="html">
         <source>Need to cancel? Do it in &quot;My appointments&quot;. More than 48 hours before, the deposit is refunded.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">287,289</context>
+          <context context-type="linenumber">316,318</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.done.activate" datatype="html">
         <source>Create your password</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">294,295</context>
+          <context context-type="linenumber">323,324</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
@@ -4619,64 +4778,64 @@
         <source>To log in again later and follow your appointments.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">295,299</context>
+          <context context-type="linenumber">324,328</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
           <context context-type="linenumber">15,19</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="book.done.myAppointments" datatype="html">
-        <source> See my appointments </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">301,305</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="book.next" datatype="html">
         <source> Continue </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">321,322</context>
+          <context context-type="linenumber">350,351</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">327,328</context>
+          <context context-type="linenumber">362,363</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.removal.send" datatype="html">
+        <source> Send request </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
+          <context context-type="linenumber">356,357</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.save" datatype="html">
         <source>Save changes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">334,335</context>
+          <context context-type="linenumber">369,370</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.confirm" datatype="html">
         <source>Confirm booking</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.html</context>
-          <context context-type="linenumber">336,337</context>
+          <context context-type="linenumber">371,372</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.change.notAllowed" datatype="html">
         <source>This appointment can no longer be changed here. Send a message to @nailsbyscooby on Instagram.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.ts</context>
-          <context context-type="linenumber">127</context>
+          <context context-type="linenumber">146</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.error.policyChanged" datatype="html">
         <source>The policies were just updated. Please read them again before confirming.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.ts</context>
-          <context context-type="linenumber">296</context>
+          <context context-type="linenumber">353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="book.error.slotTaken" datatype="html">
         <source>This time was just booked by someone else. Please choose another one.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/booking/booking.page.ts</context>
-          <context context-type="linenumber">303</context>
+          <context context-type="linenumber">360</context>
         </context-group>
       </trans-unit>
       <trans-unit id="attendance.title" datatype="html">
@@ -4847,39 +5006,53 @@
           <context context-type="linenumber">8,12</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="myAppointments.removal" datatype="html">
+        <source>Removal requested, still without a day and time</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="myAppointments.removalHint" datatype="html">
+        <source>Message @nailsbyscooby on Instagram to agree them, if you have not yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
+          <context context-type="linenumber">30,31</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="myAppointments.upcoming" datatype="html">
         <source>Next appointments</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">27,29</context>
+          <context context-type="linenumber">36,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="myAppointments.none" datatype="html">
         <source>You have no appointments booked.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">33,34</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="myAppointments.bookNow" datatype="html">
         <source>Book one now</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">43,46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="myAppointments.cancelled.refund" datatype="html">
         <source>Appointment cancelled. Your deposit will be refunded: @nailsbyscooby will contact you on Instagram.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="myAppointments.cancelled" datatype="html">
         <source>Appointment cancelled. Scooby was told.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/client/my-appointments/my-appointments.page.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="profile.title" datatype="html">
@@ -5080,6 +5253,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/public/price-simulator/price-simulator.page.html</context>
           <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="book.service.removal.hint" datatype="html">
+        <source>Taking the nails off</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/public/price-simulator/price-simulator.page.html</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="simulator.choose" datatype="html">

@@ -275,7 +275,7 @@ export interface paths {
         put?: never;
         /**
          * Book Appointment
-         * @description Book an appointment for a client at any day and time (past included). Send user_id for an existing client, or new_client to register a temporary one
+         * @description Book an appointment for a client at any day and time (past included). Send user_id for an existing client, or new_client to register a temporary one. Booking a removal closes the client's pending removal request
          */
         post: operations["book_appointment_v1_admin_appointments_post"];
         delete?: never;
@@ -484,6 +484,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/appointments/{appointment_id}/late-cancellation-refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set Late Cancellation Refund
+         * @description Allows (or takes back) a late cancellation with the deposit back: the client can then cancel on the site even less than 48h before, without losing the deposit
+         */
+        put: operations["set_late_cancellation_refund_v1_admin_appointments__appointment_id__late_cancellation_refund_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/clients/overview": {
         parameters: {
             query?: never;
@@ -622,6 +642,46 @@ export interface paths {
          */
         put: operations["set_day_slots_v1_admin_day_slots_put"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/removal-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Removal Requests
+         * @description Removal requests still without a day and time, the oldest first
+         */
+        get: operations["get_removal_requests_v1_admin_removal_requests_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/removal-requests/{request_id}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dismiss Removal Request
+         * @description Take a request off the list without booking it (e.g. the client gave up). No email is sent
+         */
+        post: operations["dismiss_removal_request_v1_admin_removal_requests__request_id__dismiss_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -870,7 +930,11 @@ export interface paths {
         get: operations["me_v1_auth_me_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete Me
+         * @description Delete your account (GDPR right to erasure). Your name, contacts, Instagram, password and notes are removed at once and every session is logged out. Past appointments stay without your name, for the studio's accounts. Clients only; not while an appointment is coming up
+         */
+        delete: operations["delete_me_v1_auth_me_delete"];
         options?: never;
         head?: never;
         /**
@@ -1104,6 +1168,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/removal-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request Removal
+         * @description Ask for a removal, without a day or time: they are agreed with @nailsbyscooby on Instagram, and the studio books it
+         */
+        post: operations["request_removal_v1_removal_requests_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/removal-requests/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Pending Request
+         * @description Your removal request still without a day and time, or null
+         */
+        get: operations["get_my_pending_request_v1_removal_requests_pending_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/policies/current": {
         parameters: {
             query?: never;
@@ -1281,6 +1385,20 @@ export interface components {
             refunds_due: components["schemas"]["AdminAppointmentResult"][];
             /** Recent Cancellations */
             recent_cancellations: components["schemas"]["AdminAppointmentResult"][];
+        };
+        /** AdminRemovalRequestResult */
+        AdminRemovalRequestResult: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["RemovalRequestStatus"];
+            /** Notes */
+            notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            client: components["schemas"]["ClientResult"];
         };
         /** AgendaDay */
         AgendaDay: {
@@ -1627,6 +1745,15 @@ export interface components {
             status: "OK" | "KO";
             detail: components["schemas"]["PublishedMonthResult"];
         };
+        /** BaseResponse[RemovalRequestResult] */
+        BaseResponse_RemovalRequestResult_: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "OK" | "KO";
+            detail: components["schemas"]["RemovalRequestResult"];
+        };
         /** BaseResponse[ServicePriceResult] */
         BaseResponse_ServicePriceResult_: {
             /**
@@ -1644,6 +1771,15 @@ export interface components {
              */
             status: "OK" | "KO";
             detail: components["schemas"]["TokenResult"];
+        };
+        /** BaseResponse[Union[RemovalRequestResult, NoneType]] */
+        BaseResponse_Union_RemovalRequestResult__NoneType__: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "OK" | "KO";
+            detail: components["schemas"]["RemovalRequestResult"] | null;
         };
         /** BaseResponse[UserResult] */
         BaseResponse_UserResult_: {
@@ -1672,6 +1808,16 @@ export interface components {
             status: "OK" | "KO";
             /** Detail */
             detail: components["schemas"]["AdminAppointmentResult"][];
+        };
+        /** BaseResponse[list[AdminRemovalRequestResult]] */
+        BaseResponse_list_AdminRemovalRequestResult__: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "OK" | "KO";
+            /** Detail */
+            detail: components["schemas"]["AdminRemovalRequestResult"][];
         };
         /** BaseResponse[list[AppointmentResult]] */
         BaseResponse_list_AppointmentResult__: {
@@ -2011,6 +2157,8 @@ export interface components {
             category: components["schemas"]["ExpenseCategory"];
             /** Amount */
             amount: string;
+            /** Notes */
+            notes: string | null;
         };
         /** ExpenseSet */
         ExpenseSet: {
@@ -2024,6 +2172,8 @@ export interface components {
             category: components["schemas"]["ExpenseCategory"];
             /** Amount */
             amount: number | string;
+            /** Notes */
+            notes?: string | null;
         };
         /** FinalPriceDetails */
         FinalPriceDetails: {
@@ -2057,6 +2207,11 @@ export interface components {
         InstagramChange: {
             /** Instagram */
             instagram: string;
+        };
+        /** LateCancellationRefund */
+        LateCancellationRefund: {
+            /** Allowed */
+            allowed: boolean;
         };
         /** Login */
         Login: {
@@ -2234,6 +2389,11 @@ export interface components {
             instagram: string;
             client?: components["schemas"]["PreApprovedClient"] | null;
         };
+        /** NewRemovalRequest */
+        NewRemovalRequest: {
+            /** Notes */
+            notes?: string | null;
+        };
         /** PasswordChange */
         PasswordChange: {
             /**
@@ -2374,6 +2534,27 @@ export interface components {
             /** Notified At */
             notified_at?: string | null;
         };
+        /**
+         * RemovalRequestResult
+         * @description What the client sees of her own request.
+         */
+        RemovalRequestResult: {
+            /** Id */
+            id: number;
+            status: components["schemas"]["RemovalRequestStatus"];
+            /** Notes */
+            notes: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * RemovalRequestStatus
+         * @enum {string}
+         */
+        RemovalRequestStatus: "Pending" | "Scheduled" | "Dismissed";
         /** ScheduleExceptionResult */
         ScheduleExceptionResult: {
             /** Id */
@@ -3688,6 +3869,55 @@ export interface operations {
             };
         };
     };
+    set_late_cancellation_refund_v1_admin_appointments__appointment_id__late_cancellation_refund_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                appointment_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LateCancellationRefund"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_AdminAppointmentResult_"];
+                };
+            };
+            /** @description Appointment does not exist */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Appointment is no longer active */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_clients_overview_v1_admin_clients_overview_get: {
         parameters: {
             query?: {
@@ -3987,6 +4217,71 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["BaseResponseWithWarning_list_time__"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_removal_requests_v1_admin_removal_requests_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_list_AdminRemovalRequestResult__"];
+                };
+            };
+        };
+    };
+    dismiss_removal_request_v1_admin_removal_requests__request_id__dismiss_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_str_"];
+                };
+            };
+            /** @description Request does not exist */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Already scheduled or dismissed */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {
@@ -4575,6 +4870,33 @@ export interface operations {
             };
         };
     };
+    delete_me_v1_auth_me_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_str_"];
+                };
+            };
+            /** @description An appointment is coming up, or this is the studio */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     update_me_v1_auth_me_patch: {
         parameters: {
             query?: never;
@@ -5103,6 +5425,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    request_removal_v1_removal_requests_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewRemovalRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_RemovalRequestResult_"];
+                };
+            };
+            /** @description You already have a pending request */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_my_pending_request_v1_removal_requests_pending_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BaseResponse_Union_RemovalRequestResult__NoneType__"];
                 };
             };
         };

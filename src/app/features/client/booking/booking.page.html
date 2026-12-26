@@ -1,6 +1,6 @@
 <div class="mx-auto max-w-xl px-4 pt-6 pb-32">
   <!-- Progress -->
-  @if (step() !== 'done') {
+  @if (step() !== 'done' && service() !== 'Removal') {
     <ol class="mb-6 flex gap-2" aria-label="Steps" i18n-aria-label="@@book.steps">
       @for (name of ['service', 'time', 'summary']; track name; let index = $index) {
         <li class="h-1.5 flex-1 rounded-full"
@@ -27,7 +27,7 @@
     <h2 i18n="@@book.service.title" class="text-2xl font-semibold">What would you like?</h2>
 
     <div class="mt-5 space-y-3">
-      @for (option of services; track option) {
+      @for (option of services(); track option) {
         <button type="button" (click)="chooseService(option)"
           class="flex w-full items-center justify-between rounded-2xl border bg-white p-4 text-left"
           [class]="service() === option ? 'border-gray-900 ring-1 ring-gray-900' : 'border-gray-200 hover:border-gray-400'">
@@ -37,7 +37,7 @@
               @switch (option) {
                 @case ('Application') { <ng-container i18n="@@book.service.application.hint">A new set of nails</ng-container> }
                 @case ('Maintenance') { <ng-container i18n="@@book.service.maintenance.hint">For nails done here in the last 35 days</ng-container> }
-                @case ('Removal') { <ng-container i18n="@@book.service.removal.hint">Taking the nails off</ng-container> }
+                @case ('Removal') { <ng-container i18n="@@book.service.removal.request">Taking the nails off. We agree the day and time on Instagram</ng-container> }
               }
             </span>
           </span>
@@ -112,6 +112,35 @@
         </label>
       </div>
     }
+  }
+
+  <!-- ===================== A removal: a request, without day and time ===================== -->
+  @if (step() === 'removal') {
+    <h2 i18n="@@book.removal.title" class="text-2xl font-semibold">Ask for a removal</h2>
+    <p i18n="@@book.removal.how" class="mt-2 text-gray-600">
+      Removals are booked by message. Send the request here, then message @nailsbyscooby on Instagram to agree the day and time.
+    </p>
+    <label class="mt-6 block">
+      <span i18n="@@book.removal.notes" class="mb-1 block font-medium">Anything Scooby should know? (optional)</span>
+      <textarea rows="3" maxlength="1000" [value]="removalNotes()" (input)="removalNotes.set($any($event.target).value)"
+        placeholder="e.g. Days that suit you, what you have on your nails" i18n-placeholder="@@book.removal.notesExample"
+        class="w-full rounded-xl border border-gray-300 bg-white px-3 py-2 focus:border-gray-900 focus:outline-none"></textarea>
+    </label>
+  }
+  @if (step() === 'requested') {
+    <div class="mt-6 text-center">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-3xl" aria-hidden="true">✓</div>
+      <h2 i18n="@@book.removal.done" class="mt-4 text-2xl font-semibold">Removal request sent</h2>
+      <p i18n="@@book.removal.next" class="mt-2 text-gray-600">
+        One more step: message @nailsbyscooby on Instagram to agree the day and time. Then your removal shows up in "My appointments".
+      </p>
+    </div>
+    <a [href]="messageUrl" target="_blank" rel="noopener noreferrer" i18n="@@book.removal.message"
+      class="mt-6 block rounded-full bg-primary px-4 py-3 text-center font-medium text-white hover:bg-primary-hover">Message @nailsbyscooby</a>
+    <a routerLink="/appointments" i18n="@@book.done.myAppointments"
+      class="mt-3 block rounded-full border border-gray-300 px-4 py-3 text-center font-medium hover:bg-gray-100">
+      See my appointments
+    </a>
   }
 
   <!-- ===================== 2. Day and time ===================== -->
@@ -305,20 +334,26 @@
 </div>
 
 <!-- Bottom bar with the next action, always at hand on a phone -->
-@if (step() !== 'done') {
+@if (step() !== 'done' && step() !== 'requested') {
   <div class="fixed right-0 bottom-0 left-0 z-20 border-t border-gray-200 bg-white px-4 py-3">
     <div class="mx-auto flex max-w-xl gap-2">
       @if (step() !== 'service') {
-        <button type="button" (click)="step.set(step() === 'summary' ? 'time' : 'service'); error.set(null)" i18n="@@dialog.back"
+        <button type="button" (click)="goBack()" i18n="@@dialog.back"
           class="rounded-full border border-gray-300 px-5 py-3 font-medium hover:bg-gray-100">
           Back
         </button>
       }
       @switch (step()) {
         @case ('service') {
-          <button type="button" (click)="goToTime()" [disabled]="!serviceReady()" i18n="@@book.next"
+          <button type="button" (click)="continueFromService()" [disabled]="!serviceReady()" i18n="@@book.next"
             class="flex-1 rounded-full bg-primary px-5 py-3 font-medium text-white hover:bg-primary-hover disabled:opacity-40">
             Continue
+          </button>
+        }
+        @case ('removal') {
+          <button type="button" (click)="requestRemoval()" [disabled]="busy()" i18n="@@book.removal.send"
+            class="flex-1 rounded-full bg-primary px-5 py-3 font-medium text-white hover:bg-primary-hover disabled:opacity-40">
+            Send request
           </button>
         }
         @case ('time') {

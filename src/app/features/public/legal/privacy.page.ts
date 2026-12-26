@@ -32,7 +32,7 @@ import { LEGAL, LegalLayout } from './legal-info';
           <li><strong>Identificação:</strong> nome, apelido e o seu Instagram.</li>
           <li><strong>Contacto:</strong> telemóvel e email (guardados cifrados).</li>
           <li><strong>Conta:</strong> a palavra-passe (apenas uma versão cifrada, que ninguém consegue ler), se quer receber emails quando a agenda abre, e a língua do site.</li>
-          <li><strong>Marcações:</strong> data e hora, serviço, preço estimado e final, sinal (pago, devolvido), presença, cancelamentos e as notas que escrever na marcação.</li>
+          <li><strong>Marcações:</strong> data e hora, serviço, preço estimado e final, sinal (pago, devolvido), presença, cancelamentos, pedidos de remoção e as notas que escrever na marcação ou no pedido.</li>
           <li><strong>Notas do estúdio:</strong> preferências sobre o serviço (por exemplo, o formato de unhas que prefere), que só o estúdio vê.</li>
           <li><strong>Dados técnicos:</strong> registos do servidor (endereço IP, data e página pedida), mantidos por pouco tempo para segurança e para corrigir erros.</li>
         </ul>
@@ -124,7 +124,7 @@ import { LEGAL, LegalLayout } from './legal-info';
           <li><strong>Identification:</strong> first name, last name and your Instagram.</li>
           <li><strong>Contact:</strong> phone and email (stored encrypted).</li>
           <li><strong>Account:</strong> your password (only an encrypted version nobody can read), whether you want emails when the agenda opens, and the site's language.</li>
-          <li><strong>Appointments:</strong> date and time, service, estimated and final price, deposit (paid, refunded), attendance, cancellations and any notes you write in the booking.</li>
+          <li><strong>Appointments:</strong> date and time, service, estimated and final price, deposit (paid, refunded), attendance, cancellations, removal requests and any notes you write in the booking or request.</li>
           <li><strong>Studio notes:</strong> preferences about the service (e.g. the nail shape you like), seen only by the studio.</li>
           <li><strong>Technical data:</strong> server logs (IP address, date and page requested), kept for a short time for security and to fix errors.</li>
         </ul>

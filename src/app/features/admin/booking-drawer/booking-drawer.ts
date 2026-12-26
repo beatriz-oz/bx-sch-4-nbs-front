@@ -58,6 +58,10 @@ export class BookingDrawer implements OnInit {
 
   readonly day = input('');
   readonly time = input('');
+  /** What a new appointment starts with, e.g. from a removal request. All of it can still be changed. */
+  readonly client = input<Client | null>(null);
+  readonly initialService = input<Service>('Application');
+  readonly initialNotes = input('');
   /** The appointment to change; empty for a new one. */
   readonly appointment = input<AdminAppointment | null>(null);
   readonly booked = output<AdminAppointment>();
@@ -142,7 +146,13 @@ export class BookingDrawer implements OnInit {
       // Keep the price already agreed; the table price stays one click away.
       this.priceTyped = true;
     } else {
-      this.form.patchValue({ day: this.day(), time: this.time() });
+      this.form.patchValue({
+        day: this.day(),
+        time: this.time(),
+        service: this.initialService(),
+        notes: this.initialNotes(),
+      });
+      this.selectedClient.set(this.client());
     }
 
     this.api.prices().subscribe((prices) => {

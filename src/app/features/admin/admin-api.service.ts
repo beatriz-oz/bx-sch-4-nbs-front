@@ -7,6 +7,7 @@ import {
   Addon,
   AdminAppointment,
   AdminPayments,
+  AdminRemovalRequest,
   AgendaMonth,
   ApiResponse,
   AppointmentStatus,
@@ -261,6 +262,21 @@ export class AdminApiService {
     return this.http
       .put<ApiResponse<ClientProfile>>(`${environment.apiUrl}/admin/clients/${id}/approval`, { approved })
       .pipe(map((r) => r.detail));
+  }
+
+  // --- removal requests ---
+
+  /** The ones still without a day and time. Booking the client's removal takes hers off the list. */
+  removalRequests(): Observable<AdminRemovalRequest[]> {
+    return this.http
+      .get<ApiResponse<AdminRemovalRequest[]>>(`${environment.apiUrl}/admin/removal-requests`)
+      .pipe(map((r) => r.detail));
+  }
+
+  dismissRemovalRequest(id: number): Observable<void> {
+    return this.http
+      .post<ApiResponse<string>>(`${environment.apiUrl}/admin/removal-requests/${id}/dismiss`, null)
+      .pipe(map(() => undefined));
   }
 
   // --- expenses (subtracted from the income in the reports) ---
