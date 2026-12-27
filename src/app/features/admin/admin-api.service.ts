@@ -10,6 +10,7 @@ import {
   AdminRemovalRequest,
   AgendaMonth,
   ApiResponse,
+  AppointmentCompletion,
   AppointmentStatus,
   Client,
   ClientOverview,
@@ -71,19 +72,8 @@ export class AdminApiService {
       .pipe(map((r) => r.detail));
   }
 
-  complete(
-    id: number,
-    finalPrice: string,
-    durationMinutes: number,
-    notes: string | null,
-    approveClient: boolean,
-  ): Observable<AdminAppointment> {
-    return this.post(`${id}/complete`, {
-      final_price: finalPrice,
-      duration_minutes: durationMinutes,
-      notes,
-      approve_client: approveClient,
-    });
+  complete(id: number, completion: AppointmentCompletion): Observable<AdminAppointment> {
+    return this.post(`${id}/complete`, completion);
   }
 
   noShow(id: number): Observable<AdminAppointment> {

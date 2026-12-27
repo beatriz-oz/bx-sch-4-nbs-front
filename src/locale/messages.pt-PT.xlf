@@ -322,6 +322,10 @@
         <source>{VAR_PLURAL, plural, =1 {1 broken nail} other {<x id="INTERPOLATION"/> broken nails}}</source>
         <target>{VAR_PLURAL, plural, =1 {1 unha partida} other {<x id="INTERPOLATION"/> unhas partidas}}</target>
       </trans-unit>
+      <trans-unit id="panel.extraCharms" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 extra charm} other {<x id="INTERPOLATION"/> extra charms}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 charm extra} other {<x id="INTERPOLATION"/> charms extra}}</target>
+      </trans-unit>
       <trans-unit id="panel.otherProfessional" datatype="html">
         <source>Nails from another professional</source>
         <target>Unhas de outra profissional</target>
@@ -336,7 +340,7 @@
       </trans-unit>
       <trans-unit id="panel.completionNotes" datatype="html">
         <source>Notes from the appointment</source>
-        <target>Notas da marcação</target>
+        <target>Notas da conclusão</target>
       </trans-unit>
       <trans-unit id="panel.lateCancellationRefund" datatype="html">
         <source>Can cancel with refund</source>
@@ -966,6 +970,10 @@
         <source>Estimated when booked: <x id="INTERPOLATION" equiv-text="{{ appointment().estimated_price }}"/> €</source>
         <target>Estimado na marcação: <x id="INTERPOLATION" equiv-text="{{ appointment().estimated_price }}"/> €</target>
       </trans-unit>
+      <trans-unit id="complete.priceOutdated" datatype="html">
+        <source>The details changed, but the price did not. Recalculate it, or type the new price.</source>
+        <target>Os detalhes mudaram, mas o preço não. Recalcule-o ou escreva o novo preço.</target>
+      </trans-unit>
       <trans-unit id="complete.recalculate" datatype="html">
         <source> Recalculate price </source>
         <target> Recalcular preço </target>
@@ -1032,7 +1040,7 @@
       </trans-unit>
       <trans-unit id="completedEdit.notes" datatype="html">
         <source>Booking notes (optional)</source>
-        <target>Notas da marcação (opcional)</target>
+        <target>Notas ao marcar (opcional)</target>
       </trans-unit>
       <trans-unit id="completedEdit.whenRequired" datatype="html">
         <source>Fill in the day and the time.</source>

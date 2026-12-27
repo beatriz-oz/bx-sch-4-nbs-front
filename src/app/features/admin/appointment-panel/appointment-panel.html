@@ -69,6 +69,9 @@
             @if (appointment().broken_nails) {
               · <ng-container i18n="@@panel.brokenNails">{appointment().broken_nails, plural, =1 {1 broken nail} other {{{ appointment().broken_nails }} broken nails}}</ng-container>
             }
+            @if (appointment().extra_charms) {
+              · <ng-container i18n="@@panel.extraCharms">{appointment().extra_charms, plural, =1 {1 extra charm} other {{{ appointment().extra_charms }} extra charms}}</ng-container>
+            }
           </p>
           @if (appointment().has_other_professional_nails) {
             <p i18n="@@panel.otherProfessional" class="text-sm text-gray-500">Nails from another professional</p>

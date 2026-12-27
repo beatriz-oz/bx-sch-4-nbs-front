@@ -179,6 +179,9 @@
                 {{ serviceLabels[appointment.service] }}
                 @if (appointment.nail_size) { · {{ appointment.nail_size }} }
                 @if (appointment.nail_art_level) { · {{ appointment.nail_art_level }} }
+                @if (appointment.extra_charms) {
+                  · <ng-container i18n="@@panel.extraCharms">{appointment.extra_charms, plural, =1 {1 extra charm} other {{{ appointment.extra_charms }} extra charms}}</ng-container>
+                }
                 @if (appointment.status === 'Completed') { · {{ formatDuration(appointment.duration_minutes) }} }
               </p>
             </div>

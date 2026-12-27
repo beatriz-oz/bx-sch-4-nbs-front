@@ -1,19 +1,25 @@
 import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { catchError, EMPTY, Observable, Subject, switchMap, timer } from 'rxjs';
 
 import { apiErrorMessage } from '../../../core/api/errors';
-import { AdminAppointment, NailArtLevel } from '../../../core/api/types';
+import {
+  AdminAppointment,
+  AppointmentCompletion,
+  FinalPriceEstimate,
+  NailArtLevel,
+} from '../../../core/api/types';
 import { SERVICE_LABELS } from '../../../shared/labels';
 import { StudioDatePipe } from '../../../shared/studio-date.pipe';
 import { AdminApiService } from '../admin-api.service';
 import { DurationInput } from '../duration-input/duration-input';
 
 /**
- * Closes a past appointment with the price actually charged.
- * "Recalculate" asks the API for the price of what was really done (nothing is saved);
- * "Complete" saves the final price, which the manicure can still adjust by hand.
+ * Closes a past appointment with what was really done and the price actually charged.
+ * The price follows the details (nail art, charms…) until the manicure types one: from then on hers
+ * is kept, and only "Recalculate" replaces it. Nothing is saved before "Complete".
  */
 @Component({
   selector: 'app-complete-dialog',
@@ -41,8 +47,31 @@ export class CompleteDialog implements OnInit {
   readonly notes = signal('');
   readonly approveClient = signal(false);
 
+  /** The details changed after she typed a price: hers may no longer be right. */
+  readonly priceOutdated = signal(false);
+  /** Waiting for the new price: "Complete" waits too, or it would save the old one. */
+  readonly calculating = signal(false);
+  private readonly priceTyped = signal(false);
+  /** true: calculate again; false: forget the calculation on its way (she typed a price). */
+  private readonly calculations = new Subject<boolean>();
+
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
+
+  constructor() {
+    this.calculations
+      .pipe(
+        // A short wait, so typing "12" does not ask for the price of 1 charm first.
+        switchMap((calculate) =>
+          calculate ? timer(300).pipe(switchMap(() => this.estimate())) : EMPTY,
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe((estimate) => {
+        this.calculating.set(false);
+        this.finalPrice.set(estimate.price);
+      });
+  }
 
   ngOnInit(): void {
     // Inputs are only available from here on, not in the constructor.
@@ -67,16 +96,46 @@ export class CompleteDialog implements OnInit {
     return service === 'Application' || service === 'Maintenance';
   }
 
+  detailsChanged(): void {
+    if (this.priceTyped()) {
+      this.priceOutdated.set(true);
+    } else {
+      this.recalculate();
+    }
+  }
+
+  typePrice(price: string): void {
+    this.finalPrice.set(price);
+    this.priceTyped.set(true);
+    this.priceOutdated.set(false);
+    this.calculating.set(false);
+    this.calculations.next(false);
+  }
+
   recalculate(): void {
-    this.run(
-      this.api.estimate(this.appointment().id, {
+    this.priceTyped.set(false);
+    this.priceOutdated.set(false);
+    this.error.set(null);
+    this.calculating.set(true);
+    this.calculations.next(true);
+  }
+
+  private estimate(): Observable<FinalPriceEstimate> {
+    return this.api
+      .estimate(this.appointment().id, {
         nail_art_level: this.nailArtLevel(),
         broken_nails: this.brokenNails(),
         extra_charms: this.extraCharms(),
         complete_removal: this.completeRemoval(),
-      }),
-      (estimate) => this.finalPrice.set(estimate.price),
-    );
+      })
+      .pipe(
+        catchError((error: unknown) => {
+          this.calculating.set(false);
+          this.priceOutdated.set(true);
+          this.error.set(apiErrorMessage(error));
+          return EMPTY;
+        }),
+      );
   }
 
   complete(): void {
@@ -95,7 +154,22 @@ export class CompleteDialog implements OnInit {
       this.error.set($localize`:@@complete.invalidDuration:The duration must be between 15 minutes and 10 hours.`);
       return;
     }
-    this.run(this.api.complete(this.appointment().id, price, duration, this.notes().trim() || null, this.approveClient()), (updated) => this.completed.emit(updated));
+    const completion: AppointmentCompletion = {
+      final_price: price,
+      duration_minutes: duration,
+      notes: this.notes().trim() || null,
+      approve_client: this.approveClient(),
+      extra_charms: 0,
+    };
+    if (this.hasDetails()) {
+      completion.nail_art_level = this.nailArtLevel();
+      completion.broken_nails = this.brokenNails();
+      completion.extra_charms = this.extraCharms();
+      completion.has_other_professional_nails = this.completeRemoval();
+    }
+    this.run(this.api.complete(this.appointment().id, completion), (updated) =>
+      this.completed.emit(updated),
+    );
   }
 
   private run<T>(request: Observable<T>, onSuccess: (value: T) => void): void {
