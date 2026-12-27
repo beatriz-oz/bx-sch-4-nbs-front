@@ -3,7 +3,7 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="complete-title"
-    class="w-full max-w-md rounded-2xl bg-white p-6 shadow-lg"
+    class="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg"
     (click)="$event.stopPropagation()"
   >
     <h3 id="complete-title" i18n="@@complete.title" class="text-lg font-semibold text-brand-700">Complete appointment</h3>
@@ -18,7 +18,7 @@
           <span i18n="@@complete.nailArt" class="mb-1 block font-medium">Nail art</span>
           <select
             [ngModel]="nailArtLevel()"
-            (ngModelChange)="nailArtLevel.set($event)"
+            (ngModelChange)="nailArtLevel.set($event); detailsChanged()"
             class="w-full rounded-lg border border-gray-300 px-3 py-2"
           >
             @for (level of artLevels; track level) {
@@ -34,7 +34,7 @@
             min="0"
             max="10"
             [ngModel]="brokenNails()"
-            (ngModelChange)="brokenNails.set($event ?? 0)"
+            (ngModelChange)="brokenNails.set($event ?? 0); detailsChanged()"
             class="w-full rounded-lg border border-gray-300 px-3 py-2"
           />
         </label>
@@ -46,7 +46,7 @@
             min="0"
             max="50"
             [ngModel]="extraCharms()"
-            (ngModelChange)="extraCharms.set($event ?? 0)"
+            (ngModelChange)="extraCharms.set($event ?? 0); detailsChanged()"
             class="w-full rounded-lg border border-gray-300 px-3 py-2"
           />
         </label>
@@ -55,7 +55,7 @@
           <input
             type="checkbox"
             [ngModel]="completeRemoval()"
-            (ngModelChange)="completeRemoval.set($event)"
+            (ngModelChange)="completeRemoval.set($event); detailsChanged()"
             class="h-4 w-4 accent-brand-600"
           />
           <span i18n="@@complete.removal">Complete removal (nails from another professional)</span>
@@ -87,19 +87,22 @@
       <input
         inputmode="decimal"
         [ngModel]="finalPrice()"
-        (ngModelChange)="finalPrice.set($event)"
+        (ngModelChange)="typePrice($event)"
         class="w-full rounded-lg border border-gray-300 px-3 py-2 text-lg font-semibold"
       />
       <span class="mt-1 block text-xs text-gray-500">
         <ng-container i18n="@@complete.estimated">Estimated when booked: {{ appointment().estimated_price }} €</ng-container>
       </span>
     </label>
-    <!-- After the price it changes: recalculates it from the details above (nail art, broken nails…) -->
+    @if (priceOutdated()) {
+      <p role="status" i18n="@@complete.priceOutdated" class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">The details changed, but the price did not. Recalculate it, or type the new price.</p>
+    }
+    <!-- The price follows the details by itself; this brings it back after she typed another one -->
     @if (hasDetails()) {
       <button
         type="button"
         (click)="recalculate()"
-        [disabled]="busy()"
+        [disabled]="busy() || calculating()"
         i18n="@@complete.recalculate"
         class="mt-3 w-full rounded-lg border border-brand-300 px-4 py-2 text-sm text-brand-700 hover:bg-brand-50 disabled:opacity-60"
       >
@@ -134,7 +137,7 @@
       <button
         type="button"
         (click)="complete()"
-        [disabled]="busy()"
+        [disabled]="busy() || calculating()"
         i18n="@@complete.confirm"
         class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
       >

@@ -375,7 +375,7 @@ export interface paths {
         put?: never;
         /**
          * Complete Appointment
-         * @description Marks a past appointment as completed, with the price actually charged
+         * @description Marks a past appointment as completed, with what was really done and the price charged
          */
         post: operations["complete_appointment_v1_admin_appointments__appointment_id__complete_post"];
         delete?: never;
@@ -1344,6 +1344,8 @@ export interface components {
             trade_item: components["schemas"]["TradeItem"] | null;
             /** Broken Nails */
             broken_nails: number;
+            /** Extra Charms */
+            extra_charms: number;
             /** Has Other Professional Nails */
             has_other_professional_nails: boolean;
             /** Estimated Price */
@@ -1456,6 +1458,16 @@ export interface components {
             approve_client: boolean;
             /** Notes */
             notes?: string | null;
+            nail_art_level?: components["schemas"]["NailArtLevel"] | null;
+            /** Broken Nails */
+            broken_nails?: number | null;
+            /**
+             * Extra Charms
+             * @default 0
+             */
+            extra_charms: number;
+            /** Has Other Professional Nails */
+            has_other_professional_nails?: boolean | null;
         };
         /** AppointmentDetails */
         AppointmentDetails: {
@@ -2083,6 +2095,11 @@ export interface components {
              */
             broken_nails: number;
             /**
+             * Extra Charms
+             * @default 0
+             */
+            extra_charms: number;
+            /**
              * Has Other Professional Nails
              * @default false
              */
@@ -2177,6 +2194,7 @@ export interface components {
         };
         /** FinalPriceDetails */
         FinalPriceDetails: {
+            service?: components["schemas"]["Service"] | null;
             nail_size?: components["schemas"]["NailSize"] | null;
             nail_art_level?: components["schemas"]["NailArtLevel"] | null;
             /** Broken Nails */

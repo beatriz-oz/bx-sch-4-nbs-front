@@ -13,6 +13,7 @@ function appointment(id: number, time: string, service: Service = 'Removal'): Ad
     nail_size: null,
     nail_art_level: null,
     broken_nails: 0,
+    extra_charms: 0,
     has_other_professional_nails: false,
     estimated_price: '10.00',
     final_price: null,

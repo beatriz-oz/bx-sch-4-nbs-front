@@ -1,6 +1,6 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" (click)="closed.emit()">
   <section role="dialog" aria-modal="true" aria-labelledby="completed-edit-title"
-    class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg" (click)="$event.stopPropagation()">
+    class="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-6 shadow-lg" (click)="$event.stopPropagation()">
     <h3 id="completed-edit-title" i18n="@@completedEdit.title" class="text-lg font-semibold text-brand-700">Edit completed appointment</h3>
     <p class="mt-1 text-sm text-gray-600">{{ appointment().client.name }} {{ appointment().client.last_name }}</p>
     <p i18n="@@completedEdit.hint" class="mt-1 text-xs text-gray-500">To fix what was recorded. The client gets no email.</p>
@@ -20,7 +20,7 @@
     <!-- What was done -->
     <label class="mt-4 block text-sm">
       <span i18n="@@completedEdit.service" class="mb-1 block font-medium">Service</span>
-      <select [ngModel]="service()" (ngModelChange)="service.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+      <select [ngModel]="service()" (ngModelChange)="service.set($event); priceOutdated.set(true)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
         @for (option of services; track option) {
           <option [ngValue]="option">{{ serviceLabels[option] }}</option>
         }
@@ -43,7 +43,7 @@
       <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
         <label>
           <span i18n="@@completedEdit.size" class="mb-1 block font-medium">Nail size</span>
-          <select [ngModel]="nailSize()" (ngModelChange)="nailSize.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+          <select [ngModel]="nailSize()" (ngModelChange)="nailSize.set($event); priceOutdated.set(true)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
             <option [ngValue]="null">--</option>
             @for (size of sizes; track size) {
               <option [ngValue]="size">{{ size }}</option>
@@ -52,7 +52,7 @@
         </label>
         <label>
           <span i18n="@@complete.nailArt" class="mb-1 block font-medium">Nail art</span>
-          <select [ngModel]="nailArtLevel()" (ngModelChange)="nailArtLevel.set($event)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
+          <select [ngModel]="nailArtLevel()" (ngModelChange)="nailArtLevel.set($event); priceOutdated.set(true)" class="w-full rounded-lg border border-gray-300 px-3 py-2">
             <option [ngValue]="null">--</option>
             @for (level of artLevels; track level) {
               <option [ngValue]="level">{{ level }}</option>
@@ -66,16 +66,22 @@
       <div class="mt-3 grid grid-cols-2 items-end gap-3 text-sm">
         <label>
           <span i18n="@@complete.brokenNails" class="mb-1 block font-medium">Broken nails</span>
-          <input type="number" min="0" max="10" [ngModel]="brokenNails()" (ngModelChange)="brokenNails.set($event ?? 0)"
+          <input type="number" min="0" max="10" [ngModel]="brokenNails()" (ngModelChange)="brokenNails.set($event ?? 0); priceOutdated.set(true)"
             class="w-full rounded-lg border border-gray-300 px-3 py-2" />
         </label>
-        <label class="flex items-center gap-2 pb-2">
-          <input type="checkbox" [ngModel]="otherProfessional()" (ngModelChange)="otherProfessional.set($event)" class="h-4 w-4 accent-brand-600" />
+        <label>
+          <span i18n="@@complete.extraCharms" class="mb-1 block font-medium">Extra charms</span>
+          <input type="number" min="0" max="50" [ngModel]="extraCharms()" (ngModelChange)="extraCharms.set($event ?? 0); priceOutdated.set(true)"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+        </label>
+        <label class="col-span-2 flex items-center gap-2">
+          <input type="checkbox" [ngModel]="otherProfessional()" (ngModelChange)="otherProfessional.set($event); priceOutdated.set(true)" class="h-4 w-4 accent-brand-600" />
           <span i18n="@@completedEdit.otherProfessional">Nails from another professional</span>
         </label>
       </div>
     }
 
+    @if (showBookingNotes()) {
     <label class="mt-3 block text-sm">
       <span class="mb-1 block font-medium">
         @if (needsNotes()) {
@@ -87,6 +93,7 @@
       <textarea rows="2" maxlength="1000" [ngModel]="notes()" (ngModelChange)="notes.set($event)"
         class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
     </label>
+    }
 
     <!-- Price and time -->
     @if (isTrading()) {
@@ -94,12 +101,21 @@
     } @else {
       <label class="mt-4 block text-sm">
         <span i18n="@@complete.finalPrice" class="mb-1 block font-medium">Final price (€)</span>
-        <input inputmode="decimal" [ngModel]="finalPrice()" (ngModelChange)="finalPrice.set($event)"
+        <input inputmode="decimal" [ngModel]="finalPrice()" (ngModelChange)="typePrice($event)"
           class="w-full rounded-lg border border-gray-300 px-3 py-2 text-lg font-semibold" />
         <span class="mt-1 block text-xs text-gray-500">
           <ng-container i18n="@@complete.estimated">Estimated when booked: {{ appointment().estimated_price }} €</ng-container>
         </span>
       </label>
+      @if (hasDetails()) {
+        @if (priceOutdated()) {
+          <p role="status" i18n="@@complete.priceOutdated" class="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">The details changed, but the price did not. Recalculate it, or type the new price.</p>
+        }
+        <button type="button" (click)="recalculate()" [disabled]="busy()" i18n="@@complete.recalculate"
+          class="mt-3 w-full rounded-lg border border-brand-300 px-4 py-2 text-sm text-brand-700 hover:bg-brand-50 disabled:opacity-60">
+          Recalculate price
+        </button>
+      }
     }
 
     <div class="mt-4 text-sm">

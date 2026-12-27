@@ -46,12 +46,19 @@ export class CompletedEditDialog implements OnInit {
   readonly nailSize = signal<NailSize | null>(null);
   readonly nailArtLevel = signal<NailArtLevel | null>(null);
   readonly brokenNails = signal(0);
+  readonly extraCharms = signal(0);
   readonly otherProfessional = signal(false);
   readonly tradeItem = signal<TradeItem | null>(null);
   readonly notes = signal('');
   readonly finalPrice = signal('');
   readonly duration = signal<number | null>(null);
   readonly completionNotes = signal('');
+
+  /**
+   * What was done changed, but the price is still the one recorded. It is not recalculated by itself:
+   * it may be a price she agreed with the client.
+   */
+  readonly priceOutdated = signal(false);
 
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
@@ -63,6 +70,8 @@ export class CompletedEditDialog implements OnInit {
   );
   readonly hasDetails = computed(() => this.service() === 'Application' || this.service() === 'Maintenance');
   readonly needsNotes = computed(() => this.service() === 'Other' || this.isTrading());
+  /** The booking notes only when there are some: two empty boxes for notes looked like the same one twice. */
+  readonly showBookingNotes = computed(() => this.needsNotes() || !!this.appointment().notes);
 
   ngOnInit(): void {
     const appointment = this.appointment();
@@ -72,12 +81,46 @@ export class CompletedEditDialog implements OnInit {
     this.nailSize.set(appointment.nail_size);
     this.nailArtLevel.set(appointment.nail_art_level);
     this.brokenNails.set(appointment.broken_nails);
+    this.extraCharms.set(appointment.extra_charms);
     this.otherProfessional.set(appointment.has_other_professional_nails);
     this.tradeItem.set(appointment.trade_item);
     this.notes.set(appointment.notes ?? '');
     this.finalPrice.set(appointment.final_price ?? appointment.estimated_price);
     this.duration.set(appointment.duration_minutes);
     this.completionNotes.set(appointment.completion_notes ?? '');
+  }
+
+  typePrice(price: string): void {
+    this.finalPrice.set(price);
+    this.priceOutdated.set(false);
+  }
+
+  recalculate(): void {
+    if (!this.nailSize() || !this.nailArtLevel()) {
+      this.error.set($localize`:@@booking.error.details:Choose the nail size and the nail art level.`);
+      return;
+    }
+    this.busy.set(true);
+    this.error.set(null);
+    this.api
+      .estimate(this.appointment().id, {
+        service: this.service(),
+        nail_size: this.nailSize(),
+        nail_art_level: this.nailArtLevel(),
+        broken_nails: Number(this.brokenNails()) || 0,
+        extra_charms: Number(this.extraCharms()) || 0,
+        complete_removal: this.otherProfessional(),
+      })
+      .subscribe({
+        next: (estimate) => {
+          this.busy.set(false);
+          this.typePrice(estimate.price);
+        },
+        error: (error: unknown) => {
+          this.busy.set(false);
+          this.error.set(apiErrorMessage(error));
+        },
+      });
   }
 
   save(): void {
@@ -115,6 +158,7 @@ export class CompletedEditDialog implements OnInit {
       nail_size: sizeAndArt ? this.nailSize() : null,
       nail_art_level: sizeAndArt ? this.nailArtLevel() : null,
       broken_nails: this.hasDetails() ? Number(this.brokenNails()) || 0 : 0,
+      extra_charms: this.hasDetails() ? Number(this.extraCharms()) || 0 : 0,
       has_other_professional_nails: this.otherProfessional(),
       trade_item: this.isTrading() ? this.tradeItem() : null,
       notes: this.notes().trim() || null,
